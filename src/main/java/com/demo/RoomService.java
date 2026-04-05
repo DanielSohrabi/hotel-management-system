@@ -42,7 +42,7 @@ public class RoomService {
                         rs.getInt("room_num"),
                         rs.getInt("hotel_num"),
                         rs.getInt("chain_id"),
-                        rs.getBigDecimal("price"),
+                        rs.getFloat("price"),
                         rs.getInt("capacity"),
                         rs.getString("view_type"),
                         rs.getBoolean("is_extendable")
@@ -65,4 +65,40 @@ public class RoomService {
             throw new Exception(e.getMessage());
         }
     }
+
+    /**
+     * Method to get list of all room capacities
+     *
+     * @return List of grades from database
+     * @throws Exception when trying to connect to database
+     */
+    public List<Integer> getRoomCapacities() throws Exception {
+
+        String sql = "SELECT DISTINCT capacity FROM hotel_management.room ORDER BY capacity ASC";
+
+        ConnectionDB db = new ConnectionDB();
+
+        List<Integer> roomCapacities = new ArrayList<>();
+
+        try (Connection con = db.getConnection()) {
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                int capacity = rs.getInt("capacity");
+
+                roomCapacities.add(capacity);
+            }
+            rs.close();
+            stmt.close();
+            con.close();
+            db.close();
+            return roomCapacities;
+        } catch (Exception e) {
+            // throw any errors occurred
+            throw new Exception(e.getMessage());
+        }
+    }
+
 }
