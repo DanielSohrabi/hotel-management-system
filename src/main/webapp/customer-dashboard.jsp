@@ -211,12 +211,15 @@
                       </p>
                     </div>
 
-                    <form action="bookingDetails.jsp" method="POST" class="mt-auto">
+                    <form action="booking-confirmation.jsp" method="POST" class="mt-auto">
+                      <input type="hidden" name="chainId" value="<%= room.getChainId() %>">
+                      <input type="hidden" name="hotelNum" value="<%= room.getHotelNum() %>">
+                      <input type="hidden" name="customerId" value="<%= request.getParameter("customer_id") %>">
                       <input type="hidden" name="roomNum" value="<%= room.getRoomNum()%>">
                       <input type="hidden" name="hotelName" value="<%= room.getHotelName() %>">
                       <input type="hidden" name="price" value="<%= room.getPrice() %>">
-                      <input type="hidden" name="checkIn" value="<%= checkInDateStr %>">
-                      <input type="hidden" name="checkOut" value="<%= checkOutDateStr %>">
+                      <input type="hidden" name="startDate" value="<%= checkInDateStr %>">
+                      <input type="hidden" name="endDate" value="<%= checkOutDateStr %>">
                       <button type="submit" class="btn btn-outline-primary w-100 fw-bold">Book This Room</button>
                     </form>
 

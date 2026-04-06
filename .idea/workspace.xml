@@ -5,15 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7d78a4ee-a055-453d-9e67-287fbe001ecd" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/RoomSearchResult.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/com/demo/RoomSearchResult.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/webContexts.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/webapp/booking-confirmation.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/ConnectionDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/ConnectionDB.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Booking.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/Booking.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/BookingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/BookingService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RoomSearchResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/RoomSearchResult.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RoomService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/RoomService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/customer-dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/customer-dashboard.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/RoomSearchResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/RoomSearchResult.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/demo/RoomService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/RoomService.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -25,6 +24,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
+        <option value="Jsp File" />
       </list>
     </option>
   </component>
@@ -116,7 +116,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1775421317202</updated>
-      <workItem from="1775421320287" duration="12332000" />
+      <workItem from="1775421320287" duration="21015000" />
     </task>
     <servers />
   </component>

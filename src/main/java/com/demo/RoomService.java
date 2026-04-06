@@ -113,7 +113,7 @@ public class RoomService {
         List<RoomSearchResult> results = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(
-                "SELECT c.name AS hotel_chain_name, h.name AS hotel_name, rating, " +
+                "SELECT c.chain_id as chain_id, h.hotel_num as hotel_num, c.name AS hotel_chain_name, h.name AS hotel_name, rating, " +
                         "address_street_number, address_street_name, address_city, " +
                         "address_province, address_postal_code, room_num, capacity, price " +
                         "FROM hotel_management.room r " +
@@ -197,6 +197,8 @@ public class RoomService {
 
             while (rs.next()) {
                 RoomSearchResult room = new RoomSearchResult(
+                        rs.getString("chain_id"),
+                        rs.getString("hotel_num"),
                         rs.getString("hotel_chain_name"),
                         rs.getString("hotel_name"),
                         rs.getInt("rating"),

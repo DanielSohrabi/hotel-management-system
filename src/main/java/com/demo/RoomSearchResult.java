@@ -2,6 +2,8 @@ package com.demo;
 
 public class RoomSearchResult {
 
+    private String chain_id;
+    private String hotel_num;
     private String hotel_chain_name;
     private String hotel_name;
     private int rating;
@@ -14,11 +16,14 @@ public class RoomSearchResult {
     private int capacity;
     private double price;
 
-    public RoomSearchResult(String hotel_chain_name, String hotel_name, int rating,
+    public RoomSearchResult(String chain_id, String hotel_num, String hotel_chain_name, String hotel_name, int rating,
                             String address_street_number, String address_street_name,
                             String address_city, String address_province,
                             String address_postal_code, int room_num,
                             int capacity, double price) {
+
+        this.chain_id = chain_id;
+        this.hotel_num = hotel_num;
         this.hotel_chain_name = hotel_chain_name;
         this.hotel_name = hotel_name;
         this.rating = rating;
@@ -30,6 +35,14 @@ public class RoomSearchResult {
         this.room_num = room_num;
         this.capacity = capacity;
         this.price = price;
+    }
+
+    public String getChainId() {
+        return chain_id;
+    }
+
+    public String getHotelNum() {
+        return hotel_num;
     }
 
     public String getHotelChainName() {

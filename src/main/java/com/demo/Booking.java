@@ -7,15 +7,15 @@ import java.sql.Date;
  */
 public class Booking {
 
-    private int booking_id;
+    private Integer booking_id;
     private Date start_date;
     private Date end_date;
-    private int customer_id;
-    private int room_num;
-    private int hotel_num;
-    private int chain_id;
+    private Integer customer_id;
+    private Integer room_num;
+    private Integer hotel_num;
+    private Integer chain_id;
 
-    public Booking(int booking_id, Date start_date, Date end_date, int customer_id, int room_num, int hotel_num, int chain_id) {
+    public Booking(Integer booking_id, Date start_date, Date end_date, Integer customer_id, Integer room_num, Integer hotel_num, Integer chain_id) {
         this.booking_id = booking_id;
         this.start_date = start_date;
         this.end_date = end_date;
@@ -26,13 +26,12 @@ public class Booking {
     }
 
     /* Getters */
-    public int getBookingId() { return this.booking_id; }
+    public Integer getBookingId() { return this.booking_id; }
     public Date getStartDate() { return this.start_date; }
     public Date getEndDate() { return this.end_date; }
-    public int getCustomerId() { return this.customer_id; }
-    public int getRoomNum() { return this.room_num; }
-    public int getHotelNum() { return this.hotel_num; }
-    public int getChainId() { return this.chain_id; }
+    public Integer getCustomerId() { return this.customer_id; }
+    public Integer getRoomNum() { return this.room_num; }
+    public Integer getHotelNum() { return this.hotel_num; }
+    public Integer getChainId() { return this.chain_id; }
 
-    /* Setters */
 }
