@@ -4,46 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cae8d09f-d768-411a-a865-9151d6bf0617" name="Changes" comment="">
-<<<<<<< HEAD
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/Booking.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/BookingService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/Employee.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/EmployeeService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/Renting.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/RentingBooking.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/RentingBookingService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/RentingService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/Room.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/RoomService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-dashboard.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-login.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-renting-direct.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-renting.jsp" afterDir="false" />
+    <list default="true" id="7d78a4ee-a055-453d-9e67-287fbe001ecd" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/RoomSearchResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/demo/RoomSearchResult.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/webContexts.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/catalina.policy" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/catalina.policy" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/catalina.properties" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/catalina.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/context.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/context.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/jaspic-providers.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/jaspic-providers.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/jaspic-providers.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/jaspic-providers.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/logging.properties" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/logging.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/server.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/server.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/tomcat-users.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/tomcat-users.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/tomcat-users.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/tomcat-users.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.smarttomcat/demo/conf/web.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.smarttomcat/demo/conf/web.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/ConnectionDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/ConnectionDB.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" afterDir="false" />
-=======
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/HotelChain.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/HotelChainService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/HotelService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/HotelService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RoomService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/RoomService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/customer-dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/customer-dashboard.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/demo/RoomService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/RoomService.class" afterDir="false" />
->>>>>>> d86dd590e7e31e9d8e19f88a4973e0a7678b56a8
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,16 +25,12 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
-        <option value="Jsp File" />
-        <option value="Class" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-<<<<<<< HEAD
-=======
   <component name="GitHubPullRequestSearchHistory"><![CDATA[{
   "lastFilter": {
     "state": "OPEN",
@@ -76,7 +43,6 @@
     "accountId": "b03f2b77-2366-4062-b690-69b0cdbf47a2"
   }
 }]]></component>
->>>>>>> d86dd590e7e31e9d8e19f88a4973e0a7678b56a8
   <component name="LogFilters">
     <option name="FILTER_ERRORS" value="false" />
     <option name="FILTER_WARNINGS" value="false" />
@@ -84,97 +50,55 @@
     <option name="FILTER_DEBUG" value="true" />
     <option name="CUSTOM_FILTER" />
   </component>
-  <component name="MarkdownSettingsMigration">
-    <option name="stateVersion" value="1" />
-  </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 2
-}</component>
-  <component name="ProjectId" id="2MIDxiiXJdVwj8arPS7ofjFaOWp" />
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 3,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3BxCQ2AyNKAXu6apqt1SO6uUqNr" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-<<<<<<< HEAD
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Smart Tomcat.run-tomcat.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/danth/Documents/12121221/graduation_management_system/src/main/webapp&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
-=======
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Smart Tomcat.run-tomcat.executor": "Run",
+    "Smart Tomcat.Tomcat: demo.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "customer__feature",
-    "ignore.virus.scanning.warn.message": "true",
+    "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/abdul/OneDrive/Desktop/hotel_management_system-main/hotel_management_system-main",
     "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
->>>>>>> d86dd590e7e31e9d8e19f88a4973e0a7678b56a8
   }
-}</component>
-  <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\danth\Documents\12121221\graduation_management_system\src\main\webapp" />
-    </key>
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\abdul\OneDrive\Desktop\hotel_management_system-main\hotel_management_system-main\src\main\webapp" />
-      <recent name="$PROJECT_DIR$" />
-    </key>
-    <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="com.demo" />
-    </key>
-  </component>
+}]]></component>
   <component name="RunManager">
-    <configuration name="run-tomcat" type="com.poratu.idea.plugins.tomcat">
+    <configuration name="Tomcat: demo" type="com.poratu.idea.plugins.tomcat">
       <predefined_log_file enabled="true" id="Tomcat Localhost Log" />
       <predefined_log_file enabled="true" id="Tomcat Access Log" />
       <predefined_log_file id="Tomcat Catalina Log" />
       <predefined_log_file id="Tomcat Manager Log" />
       <predefined_log_file id="Tomcat Host Manager Log" />
-      <option name="catalinaBase" value="C:\Users\danth\.SmartTomcat\hotel_management_system\hotel_management_system" />
-      <option name="contextPath" value="/Databases-Java-Demo-main" />
+      <option name="catalinaBase" value="" />
+      <option name="contextPath" value="/demo" />
       <option name="docBase" value="$PROJECT_DIR$/src/main/webapp" />
+      <option name="envOptions">
+        <map />
+      </option>
       <option name="extraClassPath" value="" />
       <option name="tomcatInfo">
         <TomcatInfo>
           <option name="name" value="Apache Tomcat/10.1.54" />
-          <option name="path" value="D:/apache-tomcat-10.1.54/apache-tomcat-10.1.54" />
+          <option name="path" value="$PROJECT_DIR$/../../apache-tomcat-10.1.54/apache-tomcat-10.1.54" />
           <option name="version" value="10.1.54.0" />
         </TomcatInfo>
       </option>
@@ -185,39 +109,18 @@
       </method>
     </configuration>
   </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26094.121" />
-        <option value="bundled-js-predefined-d6986cc7102b-b26f3e71634d-JavaScript-IU-251.26094.121" />
-      </set>
-    </attachedChunks>
-  </component>
-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="cae8d09f-d768-411a-a865-9151d6bf0617" name="Changes" comment="" />
-      <created>1677446451326</created>
+      <changelist id="7d78a4ee-a055-453d-9e67-287fbe001ecd" name="Changes" comment="" />
+      <created>1775421317202</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1677446451326</updated>
-      <workItem from="1775341990515" duration="3470000" />
-<<<<<<< HEAD
-      <workItem from="1775351441412" duration="1844000" />
-      <workItem from="1775356039205" duration="3180000" />
-      <workItem from="1775402622718" duration="6457000" />
-=======
-      <workItem from="1775351441412" duration="3727000" />
-      <workItem from="1775358525097" duration="10703000" />
->>>>>>> d86dd590e7e31e9d8e19f88a4973e0a7678b56a8
+      <updated>1775421317202</updated>
+      <workItem from="1775421320287" duration="12332000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
   </component>
 </project>

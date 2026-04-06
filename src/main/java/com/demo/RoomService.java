@@ -101,4 +101,124 @@ public class RoomService {
         }
     }
 
+
+    /**
+     * Method to dynamically get rooms based on user entered filters
+     *
+     * @return List of RoomSearchResult
+     * @throws Exception when trying to connect to database
+     */
+    public List<RoomSearchResult> searchAvailableRooms(java.sql.Date requestedCheckin, java.sql.Date requestedCheckout, Integer capacity, String city, String hotelChain,
+                                                       Integer rating, Integer minRooms, Integer maxRooms, Float minPrice, Float maxPrice) {
+        List<RoomSearchResult> results = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT c.name AS hotel_chain_name, h.name AS hotel_name, rating, " +
+                        "address_street_number, address_street_name, address_city, " +
+                        "address_province, address_postal_code, room_num, capacity, price " +
+                        "FROM hotel_management.room r " +
+                        "JOIN hotel_management.hotel h ON r.hotel_num = h.hotel_num AND r.chain_id = h.chain_id " +
+                        "JOIN hotel_management.hotel_chain c ON h.chain_id = c.chain_id " +
+                        "WHERE 1=1 " +
+
+                        // Exclude rooms with overlapping BOOKINGS
+                        "AND NOT EXISTS (" +
+                        "SELECT * FROM hotel_management.booking b " +
+                        "WHERE b.room_num = r.room_num AND b.hotel_num = r.hotel_num AND b.chain_id = r.chain_id " +
+                        "AND b.start_date < ? AND b.end_date > ?" +
+                        ") " +
+
+                        // Exclude rooms with overlapping RENTINGS (Walk-ins)
+                        "AND NOT EXISTS (" +
+                        "SELECT * FROM hotel_management.renting rt " +
+                        "WHERE rt.room_num = r.room_num AND rt.hotel_num = r.hotel_num AND rt.chain_id = r.chain_id " +
+                        "AND rt.checkin_date < ? AND rt.checkout_date > ?" +
+                        ") "
+        );
+
+        List<Object> parameters = new ArrayList<>();
+
+        parameters.add(requestedCheckout);
+        parameters.add(requestedCheckin);
+        parameters.add(requestedCheckout);
+        parameters.add(requestedCheckin);
+
+        if (capacity != null) {
+            sql.append(" AND r.capacity = ? ");
+            parameters.add(capacity);
+        }
+
+        if (city != null && !city.trim().isEmpty()) {
+            sql.append(" AND h.address_city = ? ");
+            parameters.add(city);
+        }
+
+        if (hotelChain != null && !hotelChain.trim().isEmpty()) {
+            sql.append(" AND c.name = ? ");
+            parameters.add(hotelChain);
+        }
+
+        if (rating != null) {
+            sql.append(" AND h.rating = ? ");
+            parameters.add(rating);
+        }
+
+        if (minPrice != null && minPrice > 0) {
+            sql.append(" AND r.price >= ? ");
+            parameters.add(minPrice);
+        }
+
+        if (maxPrice != null && maxPrice > 0) {
+            sql.append(" AND r.price <= ? ");
+            parameters.add(maxPrice);
+        }
+
+        if (minRooms != null && minRooms > 0) {
+            sql.append(" AND (SELECT COUNT(*) FROM hotel_management.room r2 WHERE r2.hotel_num = h.hotel_num AND r2.chain_id = h.chain_id) >= ? ");
+            parameters.add(minRooms);
+        }
+
+        if (maxRooms != null && maxRooms > 0) {
+            sql.append(" AND (SELECT COUNT(*) FROM hotel_management.room r2 WHERE r2.hotel_num = h.hotel_num AND r2.chain_id = h.chain_id) <= ? ");
+            parameters.add(maxRooms);
+        }
+
+        ConnectionDB db = new ConnectionDB();
+
+
+        try (Connection con = db.getConnection()) {
+            PreparedStatement stmt = con.prepareStatement(sql.toString());
+
+            for (int i = 0; i < parameters.size(); i++) {
+                stmt.setObject(i + 1, parameters.get(i));
+            }
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                RoomSearchResult room = new RoomSearchResult(
+                        rs.getString("hotel_chain_name"),
+                        rs.getString("hotel_name"),
+                        rs.getInt("rating"),
+                        rs.getString("address_street_number"),
+                        rs.getString("address_street_name"),
+                        rs.getString("address_city"),
+                        rs.getString("address_province"),
+                        rs.getString("address_postal_code"),
+                        rs.getInt("room_num"),
+                        rs.getInt("capacity"),
+                        rs.getDouble("price")
+                );
+                results.add(room);
+            }
+            rs.close();
+            stmt.close();
+            con.close();
+            db.close();
+            return results;
+        } catch (Exception e) {}
+
+        return results;
+    }
+
 }
