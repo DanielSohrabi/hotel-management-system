@@ -112,7 +112,7 @@ public class HotelService {
                 "address_city, address_province, address_postal_code, contact_email, manager_sin, name) VALUES (" +
                 hotel.getHotelNum() + ", " +
                 hotel.getChainId() + ", " +
-                hotel.getRating() + ", " +
+                hotel.getRating() + ", '" +
                 hotel.getAddressStreetNumber() + "', '" +
                 hotel.getAddressStreetName() + "', '" +
                 hotel.getAddressStreetAptNumber() + "', '" +

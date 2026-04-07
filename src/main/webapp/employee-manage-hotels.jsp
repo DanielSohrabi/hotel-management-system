@@ -182,8 +182,6 @@
             <form method="POST" action="employee-create-hotels.jsp">
                 <div class="modal-body">
                     <input type="hidden" value="<%= employeeId %>" name="employee_id_" id="create_employee_id_form" />
-                    <input type="hidden" name="hotel_num" id="create_hotel_num_form" />
-                    <input type="hidden" name="chain_id" id="create_chain_id_form" />
 
                     <div class="mb-3">
                         <label class="form-label">Hotel Number</label>
