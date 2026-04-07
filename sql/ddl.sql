@@ -14,15 +14,16 @@ CREATE TABLE hotel_management.hotel_chain (
     CONSTRAINT chk_hotel_chain_office_postal_code CHECK (office_postal_code ~ '^[A-Za-z][0-9][A-Za-z][0-9][A-Za-z][0-9]$')
 );
 
-INSERT INTO hotel_management.hotel_chain VALUES (1, '100', 'Wellington Street', NULL, 'Ottawa', 'Ontario', 'K1A0A4',  'Sheraton');
-INSERT INTO hotel_management.hotel_chain VALUES (2, '200', 'Albert Street', NULL, 'Ottawa', 'Ontario', 'K1P5E2',  'Marriott');
-INSERT INTO hotel_management.hotel_chain VALUES (3, '300', 'Laurier Avenue', NULL, 'Ottawa', 'Ontario', 'K1N6N5',  'Holiday Inn');
-INSERT INTO hotel_management.hotel_chain VALUES (4, '525', 'Legget Drive', NULL, 'Kanata', 'Ontario', 'K2K2W2',  'Brookstreet');
-INSERT INTO hotel_management.hotel_chain VALUES (5, '1', 'Rideau Street', NULL, 'Ottawa', 'Ontario', 'K1N8S7',  'Fairmont');
+INSERT INTO hotel_management.hotel_chain (office_street_number, office_street_name, office_street_apt_number, office_city, office_province, office_postal_code, name) VALUES
+ ( '100', 'Wellington Street', NULL, 'Ottawa', 'Ontario', 'K1A0A4',  'Sheraton'),
+ ( '200', 'Albert Street', NULL, 'Ottawa', 'Ontario', 'K1P5E2',  'Marriott'),
+ ( '300', 'Laurier Avenue', NULL, 'Ottawa', 'Ontario', 'K1N6N5',  'Holiday Inn'),
+ ( '525', 'Legget Drive', NULL, 'Kanata', 'Ontario', 'K2K2W2',  'Brookstreet'),
+ ( '1', 'Rideau Street', NULL, 'Ottawa', 'Ontario', 'K1N8S7',  'Fairmont');
 
 
 CREATE TABLE hotel_management.hotel (
-    hotel_num SERIAL NOT NULL,
+    hotel_num integer NOT NULL,
     chain_id integer NOT NULL,
     rating integer,
     address_street_number varchar(10) NOT NULL,
@@ -180,11 +181,11 @@ CREATE TABLE hotel_management.customer (
     CONSTRAINT customer_pkey PRIMARY KEY (customer_id)
 );
 
-INSERT INTO hotel_management.customer (customer_id, id_type, id_num, first_name, middle_name, last_name, address_street_number, address_street_name, address_street_apt_number, address_city, address_province, address_postal_code, date_of_registration) VALUES
-    (1, 'Passport', 'CA123456', 'Lionel', NULL, 'Messi', '10', 'Soccer Way', NULL, 'Ottawa', 'Ontario', 'K1A1A1', '2026-01-10'),
-    (2, 'Drivers License', 'ON987654', 'Cristiano', NULL, 'Ronaldo', '7', 'Goal Ave', NULL, 'Kanata', 'Ontario', 'K2K2K2', '2026-02-15'),
-    (3, 'Passport', 'CA111222', 'Sidney', NULL, 'Crosby', '87', 'Hockey St', NULL, 'Nepean', 'Ontario', 'K2E2E2', '2026-03-01'),
-    (4, 'Drivers License', 'ON333444', 'Mark', NULL, 'Stone', '61', 'Puck Drive', NULL, 'Barrhaven', 'Ontario', 'K2J2J2', '2026-03-20');
+INSERT INTO hotel_management.customer (id_type, id_num, first_name, middle_name, last_name, address_street_number, address_street_name, address_street_apt_number, address_city, address_province, address_postal_code, date_of_registration) VALUES
+    ( 'Passport', 'CA123456', 'Lionel', NULL, 'Messi', '10', 'Soccer Way', NULL, 'Ottawa', 'Ontario', 'K1A1A1', '2026-01-10'),
+    ( 'Drivers License', 'ON987654', 'Cristiano', NULL, 'Ronaldo', '7', 'Goal Ave', NULL, 'Kanata', 'Ontario', 'K2K2K2', '2026-02-15'),
+    ( 'Passport', 'CA111222', 'Sidney', NULL, 'Crosby', '87', 'Hockey St', NULL, 'Nepean', 'Ontario', 'K2E2E2', '2026-03-01'),
+    ( 'Drivers License', 'ON333444', 'Mark', NULL, 'Stone', '61', 'Puck Drive', NULL, 'Barrhaven', 'Ontario', 'K2J2J2', '2026-03-20');
 
 CREATE TABLE hotel_management.employee (
     sin char(9) NOT NULL,
@@ -364,7 +365,8 @@ CREATE TABLE hotel_management.archive (
     CONSTRAINT archive_pkey PRIMARY KEY (archive_id)
 );
 
-INSERT INTO hotel_management.archive VALUES (15, 'booking', '2026-04-02', '2026-04-30', 'Lionel', NULL, 'Messi', 1, 1, 105);
-INSERT INTO hotel_management.archive VALUES (16, 'renting', '2026-04-02', '2026-04-30', 'Lionel', NULL, 'Messi', 1, 1, 105);
-INSERT INTO hotel_management.archive VALUES (17, 'booking', '2026-04-09', '2026-04-30', 'Mark', NULL, 'Stone', 1, 1, 105);
+INSERT INTO hotel_management.archive (type, start_date, end_date, customer_first_name, customer_middle_name, customer_last_name, chain_id, hotel_num, room_num) VALUES
+    ( 'booking', '2026-04-02', '2026-04-30', 'Lionel', NULL, 'Messi', 1, 1, 105),
+    ( 'renting', '2026-04-02', '2026-04-30', 'Lionel', NULL, 'Messi', 1, 1, 105),
+    ( 'booking', '2026-04-09', '2026-04-30', 'Mark', NULL, 'Stone', 1, 1, 105);
 
