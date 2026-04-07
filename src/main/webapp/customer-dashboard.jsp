@@ -7,6 +7,7 @@
 <%@ page import="java.sql.Date" %>
 
 <%
+  String customerId = request.getParameter("customer_id");
   List<Integer> roomCapacities = null;
   RoomService roomService = new RoomService();
   try {
@@ -175,7 +176,8 @@
                 <span class="badge bg-secondary fs-6 py-2 shadow-sm"><%= searchResults.size() %> Rooms Found</span>
                 <% } %>
 
-                <a href="/demo/employee-login.jsp" class="btn btn-dark btn-sm fw-bold shadow-sm">Employee Login</a>
+                <a href="statistics.jsp?customer_id=<%= customerId %>" class="btn btn-dark btn-sm fw-bold shadow-sm">View System Statistics</a>
+                <a href="employee-login.jsp"  class="btn btn-dark btn-sm fw-bold shadow-sm">Employee Login</a>
               </div>
             </div>
 
@@ -214,7 +216,7 @@
                     <form action="booking-confirmation.jsp" method="POST" class="mt-auto">
                       <input type="hidden" name="chainId" value="<%= room.getChainId() %>">
                       <input type="hidden" name="hotelNum" value="<%= room.getHotelNum() %>">
-                      <input type="hidden" name="customerId" value="<%= request.getParameter("customer_id") %>">
+                      <input type="hidden" name="customerId" value="<%= customerId %>">
                       <input type="hidden" name="roomNum" value="<%= room.getRoomNum()%>">
                       <input type="hidden" name="hotelName" value="<%= room.getHotelName() %>">
                       <input type="hidden" name="price" value="<%= room.getPrice() %>">
