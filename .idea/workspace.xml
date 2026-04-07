@@ -5,12 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7d78a4ee-a055-453d-9e67-287fbe001ecd" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/AnalyticsService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/HotelCapacity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/demo/RoomsByArea.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/statistics.jsp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sql/ddl.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sql/queries.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sql/triggers.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sql/views.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/customer-dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/customer-dashboard.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,7 +110,7 @@
       <option name="presentableId" value="Default" />
       <updated>1775421317202</updated>
       <workItem from="1775421320287" duration="21924000" />
-      <workItem from="1775509971050" duration="13400000" />
+      <workItem from="1775509971050" duration="21281000" />
     </task>
     <servers />
   </component>
