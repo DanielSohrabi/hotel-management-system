@@ -5,38 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d3142add-0dd5-4cfa-94f2-1f508d8636ed" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-create-customers.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-create-employees.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-create-hotels.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-create-rooms.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-customers.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-employees.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-hotels.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-rooms.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-edit-customers.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-edit-employees.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-edit-hotels.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-edit-rooms.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-customers.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-hotels.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-rooms.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/BookingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/BookingService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Customer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/Customer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/CustomerService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/CustomerService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Employee.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/Employee.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/EmployeeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/EmployeeService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/HotelService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/HotelService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RoomService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/RoomService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-dashboard.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-login.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/ConnectionDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/ConnectionDB.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-delete-employees.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-employees.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/demo/BookingService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/BookingService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/Customer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/Customer.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/CustomerService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/CustomerService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/Employee.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/Employee.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/EmployeeService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/EmployeeService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/HotelService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/HotelService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/demo/RoomService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/RoomService.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -61,10 +35,10 @@
     <option name="FILTER_DEBUG" value="true" />
     <option name="CUSTOM_FILTER" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 3
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="3C29llLQuuOZQwBAyOGRfNQBRZh" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />

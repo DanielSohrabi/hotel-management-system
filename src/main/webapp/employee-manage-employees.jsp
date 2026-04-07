@@ -11,6 +11,8 @@
 </head>
 
 <%
+    String employeeId = request.getParameter("employee_id");
+
     List<Employee> employees = null;
     EmployeeService employeeservice = new EmployeeService();
     try {
@@ -75,7 +77,8 @@
                     Edit
                 </button>
                 <form method="POST" action="employee-delete-employees.jsp">
-                    <input type="hidden" value="<%= c.getSin() %>" name="employee_id" />
+                    <input type="hidden" value="<%= c.getSin() %>" name="employee_id_" />
+                    <input type="hidden" value="<%= employeeId %>" name="employee_id" />
                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                 </form>
             </td>

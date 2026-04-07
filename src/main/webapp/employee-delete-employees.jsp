@@ -1,16 +1,20 @@
 <%@ page import="com.demo.CustomerService" %>
 <%@ page import="com.demo.EmployeeService" %>
+<%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%
+    String employeeIdToDel = request.getParameter("employee_id_");
     String employeeId = request.getParameter("employee_id");
 
-    try {
-        EmployeeService employeeService = new EmployeeService();
 
-        employeeService.deleteEmployeeById(employeeId);
-    } catch (Exception e) {
-        throw new RuntimeException(e);
+    if (!Objects.equals(employeeId, employeeIdToDel)) {
+        try {
+            EmployeeService employeeService = new EmployeeService();
+            employeeService.deleteEmployeeById(employeeIdToDel);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     response.sendRedirect("employee-manage-employees.jsp?employee_id=" + employeeId);
