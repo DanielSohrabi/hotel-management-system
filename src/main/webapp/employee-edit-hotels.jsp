@@ -8,7 +8,6 @@
 
     String name = request.getParameter("name");
     int rating = Integer.valueOf(request.getParameter("rating"));
-    int numRooms = Integer.valueOf(request.getParameter("num_rooms"));
     String managerSin = request.getParameter("manager_sin");
     String contactEmail = request.getParameter("contact_email");
     String streetNumber = request.getParameter("address_street_number");
@@ -23,7 +22,7 @@
 
         hotelService.getHotelById(hotelNum, chainId);
 
-        hotelService.updateHotel(hotelNum, chainId, rating, numRooms, streetNumber, streetName, aptNumber, city, province, postalCode, contactEmail, managerSin, name);
+        hotelService.updateHotel(hotelNum, chainId, rating, streetNumber, streetName, aptNumber, city, province, postalCode, contactEmail, managerSin, name);
 
     } catch (Exception e) {
         throw new RuntimeException(e);
