@@ -15,6 +15,13 @@
 
     List<Employee> employees = null;
     EmployeeService employeeservice = new EmployeeService();
+    Employee loggedInEmployee = null;
+
+    try {
+        loggedInEmployee = employeeservice.getEmployeeById(employeeId);
+    } catch (Exception e) {
+        throw new RuntimeException(e);
+    }
     try {
         employees = employeeservice.getEmployees();
     } catch (Exception e) {
@@ -53,7 +60,7 @@
 
         <tbody>
         <% if (employees != null) {
-            for (Employee c : employees) { %>
+            for (Employee c : employees) { if (c.getChainId() == loggedInEmployee.getChainId() && c.getHotelNum() == loggedInEmployee.getHotelNum()) {%>
         <tr>
             <td><%= c.getSin() %></td>
             <td><%= c.getFirstName() %></td>
@@ -83,7 +90,7 @@
                 </form>
             </td>
         </tr>
-        <% } } %>
+        <%} } } %>
         </tbody>
     </table>
 </div>
