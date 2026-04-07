@@ -15,6 +15,9 @@
     String province = request.getParameter("address_province");
     String postalCode = request.getParameter("address_postal_code");
 
+    String employeeId = request.getParameter("employe_id_");
+
+
     try {
         CustomerService customerService = new CustomerService();
 
@@ -24,5 +27,5 @@
         throw new RuntimeException(e);
     }
 
-    response.sendRedirect("employee-manage-customers.jsp" + employeeId);
+    response.sendRedirect("employee-manage-customers.jsp?employee_id=" + employeeId);
 %>

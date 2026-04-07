@@ -11,6 +11,8 @@
 </head>
 
 <%
+    String employeeId = request.getParameter("employee_id");
+
     List<Customer> customers = null;
     CustomerService customerService = new CustomerService();
     try {
@@ -77,6 +79,7 @@
                 </button>
                 <form method="POST" action="employee-delete-customers.jsp">
                     <input type="hidden" value="<%= c.getCustomerId() %>" name="customer_id" />
+                    <input type="hidden" value="<%= employeeId %>" name="employee_id" />
                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                 </form>
             </td>
@@ -95,6 +98,8 @@
             </div>
             <form method="POST" action="employee-edit-customers.jsp">
                 <div class="modal-body">
+                    <input type="hidden" value="<%= employeeId %>" name="employee_id_" id="employee_id_form" />
+
                     <input type="hidden" name="customer_id" id="customer_id_form" />
                     <div class="mb-3">
                         <label class="form-label">First Name</label>
@@ -163,6 +168,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <form method="POST" action="employee-create-customers.jsp">
+                <input type="hidden" value="<%= employeeId %>" name="employee_id_" id="createemployee_id_form" />
+
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label">First Name</label>
