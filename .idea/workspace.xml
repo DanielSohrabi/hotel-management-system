@@ -6,8 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="d3142add-0dd5-4cfa-94f2-1f508d8636ed" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-delete-customers.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-customers.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-customers.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-customers.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

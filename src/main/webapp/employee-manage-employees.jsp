@@ -103,6 +103,7 @@
             </div>
             <form method="POST" action="employee-edit-employees.jsp">
                 <div class="modal-body">
+                    <input type="hidden" value="<%= employeeId %>" name="employee_id" />
                     <input type="hidden" name="sin" id="sin_form" />
                     <div class="mb-3">
                         <label class="form-label">First Name</label>
