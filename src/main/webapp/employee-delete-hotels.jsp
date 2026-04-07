@@ -1,6 +1,7 @@
 <%@ page import="com.demo.CustomerService" %>
 <%@ page import="com.demo.EmployeeService" %>
 <%@ page import="com.demo.HotelService" %>
+<%@ page import="com.demo.Employee" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%
@@ -9,12 +10,18 @@
     int chainId = Integer.valueOf(request.getParameter("chain_id"));
 
     try {
-        HotelService hotelService  = new HotelService();
+        EmployeeService employeeService = new EmployeeService();
+        Employee employee = employeeService.getEmployeeById(employeeId);
 
-        hotelService.deleteHotel(hotelNum, chainId);
+        if (!(employee.getHotelNum() == hotelNum && employee.getChainId() == chainId)) {
+            HotelService hotelService  = new HotelService();
+            hotelService.deleteHotel(hotelNum, chainId);
+        }
+
+
     } catch (Exception e) {
         throw new RuntimeException(e);
     }
 
-    response.sendRedirect("employee-manage-employees.jsp?employee_id=" + employeeId);
+    response.sendRedirect("employee-manage-hotels.jsp?employee_id=" + employeeId);
 %>
