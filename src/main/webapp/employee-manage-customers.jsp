@@ -79,7 +79,7 @@
                 </button>
                 <form method="POST" action="employee-delete-customers.jsp">
                     <input type="hidden" value="<%= c.getCustomerId() %>" name="customer_id" />
-                    <input type="hidden" value="<%= employeeId %>" name="employee_id" />
+                    <input type="hidden" value="<%= employeeId %>" name="employee_id_" />
                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                 </form>
             </td>
@@ -168,7 +168,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <form method="POST" action="employee-create-customers.jsp">
-                <input type="hidden" value="<%= employeeId %>" name="employee_id_" id="createemployee_id_form" />
+                <input type="hidden" value="<%= employeeId %>" name="employee_id_" id="create_employee_id_form" />
 
                 <div class="modal-body">
                     <div class="mb-3">

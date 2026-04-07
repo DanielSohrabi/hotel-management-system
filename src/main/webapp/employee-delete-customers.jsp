@@ -4,7 +4,7 @@
 <%
     Integer customerId = Integer.valueOf(request.getParameter("customer_id"));
 
-    String employeeId = request.getParameter("employee_id");
+    String employeeId = request.getParameter("employee_id_");
 
     try {
         CustomerService customerService = new CustomerService();
