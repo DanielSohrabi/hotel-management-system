@@ -18,5 +18,5 @@
         throw new RuntimeException(e);
     }
 
-    response.sendRedirect("employee-manage-employees.jsp?employee_id=" + employeeId);
+    response.sendRedirect("employee-manage-rooms.jsp?employee_id=" + employeeId);
 %>

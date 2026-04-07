@@ -100,9 +100,6 @@
             <form method="POST" action="employee-edit-rooms.jsp">
                 <div class="modal-body">
                     <input type="hidden" value="<%= employeeId %>" name="employee_id_" id="employee_id_form" />
-                    <input type="hidden" name="room_num" id="room_num_form" />
-                    <input type="hidden" name="hotel_num" id="hotel_num_form" />
-                    <input type="hidden" name="chain_id" id="chain_id_form" />
 
                     <div class="mb-3">
                         <label class="form-label">Price</label>
@@ -149,13 +146,11 @@
             <form method="POST" action="employee-create-rooms.jsp">
                 <div class="modal-body">
                     <input type="hidden" value="<%= employeeId %>" name="employee_id_" id="create_employee_id_form" />
-                    <input type="hidden" name="room_num" id="create_room_num_form" />
-                    <input type="hidden" name="hotel_num" id="create_hotel_num_form" />
-                    <input type="hidden" name="chain_id" id="create_chain_id_form" />
+
 
                     <div class="mb-3">
                         <label class="form-label">Room Number</label>
-                        <input type="text" class="form-control" name="room_num" id="create_room_num_form" />
+                        <input type="text" class="form-control" name="room_num1" id="create_room_num_form" />
                     </div>
 
                     <div class="mb-3">
