@@ -57,7 +57,7 @@ public class HotelService {
 
     public Hotel getHotelById(int hotelNum, int chainId) throws Exception {
 
-        String sql = "SELECT hotel_num, chain_id, rating, num_rooms, " +
+        String sql = "SELECT hotel_num, chain_id, rating, " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, contact_email, manager_sin, name " +
                 "FROM hotel_management.hotel " +
@@ -75,7 +75,6 @@ public class HotelService {
                         rs.getInt("hotel_num"),
                         rs.getInt("chain_id"),
                         rs.getInt("rating"),
-                        rs.getInt("num_rooms"),
                         rs.getString("address_street_number"),
                         rs.getString("address_street_name"),
                         rs.getString("address_street_apt_number"),
@@ -108,13 +107,12 @@ public class HotelService {
 
     public int createHotel(Hotel hotel) throws Exception {
 
-        String sql = "INSERT INTO hotel_management.hotel (hotel_num, chain_id, rating, num_rooms, " +
+        String sql = "INSERT INTO hotel_management.hotel (hotel_num, chain_id, rating,  " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, contact_email, manager_sin, name) VALUES (" +
                 hotel.getHotelNum() + ", " +
                 hotel.getChainId() + ", " +
                 hotel.getRating() + ", " +
-                hotel.getNumRooms() + ", '" +
                 hotel.getAddressStreetNumber() + "', '" +
                 hotel.getAddressStreetName() + "', '" +
                 hotel.getAddressStreetAptNumber() + "', '" +
@@ -144,7 +142,7 @@ public class HotelService {
     public List<Hotel> getHotelsByChain(int chainId) throws Exception {
 
         // sql query
-        String sql = "SELECT hotel_num, chain_id, rating, num_rooms, " +
+        String sql = "SELECT hotel_num, chain_id, rating, " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, contact_email, manager_sin, name " +
                 "FROM hotel_management.hotel WHERE chain_id = " + chainId;
@@ -170,7 +168,6 @@ public class HotelService {
                         rs.getInt("hotel_num"),
                         rs.getInt("chain_id"),
                         rs.getInt("rating"),
-                        rs.getInt("num_rooms"),
                         rs.getString("address_street_number"),
                         rs.getString("address_street_name"),
                         rs.getString("address_street_apt_number"),
@@ -200,7 +197,7 @@ public class HotelService {
         }
     }
 
-    public String updateHotel(int hotelNum, int chainId, int rating, int numRooms,
+    public String updateHotel(int hotelNum, int chainId, int rating,
                               String streetNumber, String streetName, String aptNumber,
                               String city, String province, String postalCode,
                               String contactEmail, String managerSin, String name) throws Exception {
@@ -208,7 +205,6 @@ public class HotelService {
         // SQL query
         String sql = "UPDATE hotel_management.hotel SET " +
                 "rating = " + rating + ", " +
-                "num_rooms = " + numRooms + ", " +
                 "address_street_number = '" + streetNumber + "', " +
                 "address_street_name = '" + streetName + "', " +
                 "address_street_apt_number = '" + aptNumber + "', " +

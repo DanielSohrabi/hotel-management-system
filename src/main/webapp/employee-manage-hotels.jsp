@@ -28,6 +28,7 @@
     HotelService hotelservice = new HotelService();
     try {
         hotels = hotelservice.getHotelsByChain(chainId);
+        System.out.println(hotels);
     } catch (Exception e) {
         e.printStackTrace();
     }
@@ -51,7 +52,6 @@
             <th scope="col">Chain ID</th>
             <th scope="col">Name</th>
             <th scope="col">Rating</th>
-            <th scope="col">Num Rooms</th>
             <th scope="col">Manager SIN</th>
             <th scope="col">Email</th>
             <th scope="col">Street</th>
@@ -71,7 +71,6 @@
             <td><%= h.getChainId() %></td>
             <td><%= h.getName() %></td>
             <td><%= h.getRating() %></td>
-            <td><%= h.getNumRooms() %></td>
             <td><%= h.getManagerSin() %></td>
             <td><%= h.getContactEmail() %></td>
             <td><%= h.getAddressStreetNumber() %> <%= h.getAddressStreetName() %></td>
@@ -85,7 +84,7 @@
                         class="btn btn-primary btn-sm"
                         data-bs-toggle="modal"
                         data-bs-target="#editModal"
-                        onclick="setEditFormData('<%= h.getHotelNum() %>','<%= h.getChainId() %>','<%= h.getName() %>','<%= h.getRating() %>','<%= h.getNumRooms() %>','<%= h.getManagerSin() %>','<%= h.getContactEmail() %>','<%= h.getAddressStreetNumber() %>','<%= h.getAddressStreetName() %>','<%= h.getAddressStreetAptNumber() %>','<%= h.getAddressCity() %>','<%= h.getAddressProvince() %>','<%= h.getAddressPostalCode() %>')"
+                        onclick="setEditFormData('<%= h.getHotelNum() %>','<%= h.getChainId() %>','<%= h.getName() %>','<%= h.getRating() %>','<%= h.getManagerSin() %>','<%= h.getContactEmail() %>','<%= h.getAddressStreetNumber() %>','<%= h.getAddressStreetName() %>','<%= h.getAddressStreetAptNumber() %>','<%= h.getAddressCity() %>','<%= h.getAddressProvince() %>','<%= h.getAddressPostalCode() %>')"
                 >
                     Edit
                 </button>
@@ -122,11 +121,6 @@
                     <div class="mb-3">
                         <label class="form-label">Rating</label>
                         <input type="number" class="form-control" name="rating" id="rating_form" />
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Number of Rooms</label>
-                        <input type="number" class="form-control" name="num_rooms" id="num_rooms_form" />
                     </div>
 
                     <div class="mb-3">
@@ -212,11 +206,6 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Number of Rooms</label>
-                        <input type="number" class="form-control" name="num_rooms" id="create_num_rooms_form" />
-                    </div>
-
-                    <div class="mb-3">
                         <label class="form-label">Manager SIN</label>
                         <input type="text" class="form-control" name="manager_sin" id="create_manager_sin_form" />
                     </div>
@@ -269,13 +258,12 @@
 
 <script src="assets/bootstrap/js/bootstrap.min.js"></script>
 <script>
-    function setEditFormData(hotelNum, chainId, name, rating, numRooms, managerSin,
+    function setEditFormData(hotelNum, chainId, name, rating, managerSin,
                              contactEmail, streetNumber, streetName, aptNumber, city, province, postalCode) {
         document.getElementById("hotel_num_form").value = hotelNum;
         document.getElementById("chain_id_form").value = chainId;
         document.getElementById("name_form").value = name;
         document.getElementById("rating_form").value = rating;
-        document.getElementById("num_rooms_form").value = numRooms;
         document.getElementById("manager_sin_form").value = managerSin;
         document.getElementById("contact_email_form").value = contactEmail;
         document.getElementById("address_street_number_form").value = streetNumber;
@@ -290,7 +278,6 @@
         document.getElementById("create_chain_id_form").value = "";
         document.getElementById("create_name_form").value = "";
         document.getElementById("create_rating_form").value = "";
-        document.getElementById("create_num_rooms_form").value = "";
         document.getElementById("create_manager_sin_form").value = "";
         document.getElementById("create_contact_email_form").value = "";
         document.getElementById("create_address_street_number_form").value = "";

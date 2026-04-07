@@ -6,7 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="d3142add-0dd5-4cfa-94f2-1f508d8636ed" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Hotel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/Hotel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/HotelService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/HotelService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-hotels.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-hotels.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/Hotel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/Hotel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/HotelService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/HotelService.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -17,7 +17,7 @@ public class Hotel {
     private String name;
 
 
-    public Hotel(int hotelNum, int chainId, int rating, int numRooms,
+    public Hotel(int hotelNum, int chainId, int rating,
                  String addressStreetNumber, String addressStreetName,
                  String addressStreetAptNumber, String addressCity,
                  String addressProvince, String addressPostalCode,
@@ -26,7 +26,6 @@ public class Hotel {
         this.hotelNum = hotelNum;
         this.chainId = chainId;
         this.rating = rating;
-        this.numRooms = numRooms;
         this.addressStreetNumber = addressStreetNumber;
         this.addressStreetName = addressStreetName;
         this.addressStreetAptNumber = addressStreetAptNumber;
@@ -49,10 +48,6 @@ public class Hotel {
 
     public int getRating() {
         return rating;
-    }
-
-    public int getNumRooms() {
-        return numRooms;
     }
 
     public String getAddressStreetNumber() {
