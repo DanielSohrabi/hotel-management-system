@@ -30,8 +30,8 @@
         <div class="card-body">
           <h4 class="card-title text-center mb-4">e-Hotels Login</h4>
 
-          <label for="customerSelect" class="form-label">Employee</label>
-          <select class="form-select mb-3" id="customerSelect">
+          <label for="employeeSelect" class="form-label">Employee</label>
+          <select class="form-select mb-3" id="employeeSelect">
             <option value="" disabled selected>-- Select an Employee --</option>
             <% if (employees != null) {
               for (Employee c : employees) { %>
@@ -54,7 +54,7 @@
 <script src="assets/bootstrap/js/bootstrap.min.js"></script>
 <script>
   function goToDashboard() {
-    const employeeId = document.getElementById("customerSelect").value;
+    const employeeId = document.getElementById("employeeSelect").value;
     if (!employeeId) {
       alert("Please select an employee.");
       return;

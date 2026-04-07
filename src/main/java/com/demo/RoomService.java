@@ -66,6 +66,7 @@ public class RoomService {
         }
     }
 
+
     /**
      * Method to get list of all room capacities
      *
@@ -100,5 +101,83 @@ public class RoomService {
             throw new Exception(e.getMessage());
         }
     }
+
+    public int createRoom(Room room) throws Exception {
+
+        String sql = "INSERT INTO hotel_management.room (room_num, hotel_num, chain_id, price, capacity, view_type, is_extendable) VALUES (" +
+                room.getRoomNum() + ", " +
+                room.getHotelNum() + ", " +
+                room.getChainId() + ", " +
+                room.getPrice() + ", " +
+                room.getCapacity() + ", '" +
+                room.getViewType() + "', " +
+                room.getIsExtendable() + ")";
+
+        ConnectionDB db = new ConnectionDB();
+
+        try (Connection con = db.getConnection()) {
+            PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.executeUpdate();
+
+            stmt.close();
+            con.close();
+            db.close();
+
+            return 1;
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        }
+    }
+
+    public String updateRoom(Room room) throws Exception {
+
+        String sql = "UPDATE hotel_management.room SET " +
+                "price = " + room.getPrice() + ", " +
+                "capacity = " + room.getCapacity() + ", " +
+                "view_type = '" + room.getViewType() + "', " +
+                "is_extendable = " + room.getIsExtendable() + " " +
+                "WHERE room_num = " + room.getRoomNum() +
+                " AND hotel_num = " + room.getHotelNum() +
+                " AND chain_id = " + room.getChainId();
+
+        ConnectionDB db = new ConnectionDB();
+
+        try (Connection con = db.getConnection()) {
+            PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.executeUpdate();
+
+            stmt.close();
+            con.close();
+            db.close();
+
+            return "Room successfully updated!";
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        }
+    }
+
+    public String deleteRoom(int roomNum, int hotelNum, int chainId) throws Exception {
+
+        String sql = "DELETE FROM hotel_management.room WHERE room_num = " +
+                roomNum + " AND hotel_num = " + hotelNum +
+                " AND chain_id = " + chainId;
+
+        ConnectionDB db = new ConnectionDB();
+
+        try (Connection con = db.getConnection()) {
+            PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.executeUpdate();
+
+            stmt.close();
+            con.close();
+            db.close();
+
+            return "Room successfully deleted!";
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        }
+    }
+
+
 
 }

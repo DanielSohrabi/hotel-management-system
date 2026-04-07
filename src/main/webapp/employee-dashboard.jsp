@@ -53,7 +53,7 @@
 <body>
 
 <h1>Bookings for Hotel <%= employee.getHotelNum() %></h1>
-<button onclick="window.location.href='employee-renting-direct.jsp?employee_id=<%= employeeId %>'">New Renting (No Booking)</button>
+<button onclick="goToDirectRent(<%= employeeId %>">New Renting (No Booking)</button>
 
 <div class="cards">
   <%
@@ -81,6 +81,10 @@
 </html>
 
 <script>
+  function goToDirectRent(employee_id) {
+    window.location.href='employee-renting-direct.jsp?employee_id=' + employee_id;
+  }
+
   function goToDashboard(booking_id, employee_id) {
     window.location.href = "employee-renting.jsp?booking_id=" + booking_id + "&employee_id=" + employee_id;
   }

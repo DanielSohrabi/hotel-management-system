@@ -47,6 +47,8 @@ public class Employee {
     /* Getters */
     public String getSin() { return this.sin; }
     public String getFirstName() { return this.first_name; }
+    public String getMiddleName() { return this.middle_name; }
+    public String getLastName() { return this.last_name; }
     public String getFullName() { return this.first_name + " " + this.middle_name + " " + this.last_name; }
     public String getAddressStreetNumber() { return this.address_street_number; }
     public String getAddressStreetName() { return this.address_street_name; }

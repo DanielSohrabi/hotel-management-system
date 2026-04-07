@@ -14,7 +14,6 @@ public class BookingService {
      * @param hotelNum hotel number to filter bookings by
      * @param chainId chain id to filter bookings by
      * @return List of bookings from database
-     * @throws Exception when trying to connect to database
      */
     public List<Booking> getBookingsByHotel(int hotelNum, int chainId) throws Exception {
 

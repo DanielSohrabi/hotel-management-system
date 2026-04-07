@@ -115,4 +115,122 @@ public class EmployeeService {
             throw new Exception(e.getMessage());
         }
     }
+
+    public int createEmployee(Employee employee) throws Exception {
+
+        // sql query
+        String sql = "INSERT INTO hotel_management.employee (sin, first_name, middle_name, last_name, " +
+                "address_street_number, address_street_name, address_street_apt_number, " +
+                "address_city, address_province, address_postal_code, hotel_num, chain_id) " +
+                "VALUES ('" +
+                employee.getSin() + "', '" +
+                employee.getFirstName() + "', '" +
+                employee.getMiddleName() + "', '" +
+                employee.getLastName() + "', '" +
+                employee.getAddressStreetNumber() + "', '" +
+                employee.getAddressStreetName() + "', '" +
+                employee.getAddressStreetAptNumber() + "', '" +
+                employee.getAddressCity() + "', '" +
+                employee.getAddressProvince() + "', '" +
+                employee.getAddressPostalCode() + "', " +
+                employee.getHotelNum() + ", " +
+                employee.getChainId() + ")";
+        // database connection object
+        ConnectionDB db = new ConnectionDB();
+
+        // try connect to database, catch any exceptions
+        try (Connection con = db.getConnection()) {
+            // prepare the statement
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            // execute the query
+            stmt.executeUpdate();
+
+            // close the statement
+            stmt.close();
+            con.close();
+            db.close();
+
+            // return success
+            return 1;
+        } catch (Exception e) {
+            // throw any errors occurred
+            throw new Exception(e.getMessage());
+        }
+    }
+
+    public String deleteEmployeeById(String sin) throws Exception {
+
+        // sql query
+        String sql = "DELETE FROM hotel_management.employee WHERE sin = '" + sin + "'";
+
+        String sql_employee_role = "DELETE FROM hotel_management.employee_role WHERE sin = '" + sin + "'";
+        String sql_employee_renting = "DELETE FROM hotel_management.employee_role WHERE sin = '" + sin + "'";
+
+        // database connection object
+        ConnectionDB db = new ConnectionDB();
+
+        // try connect to database, catch any exceptions
+        try (Connection con = db.getConnection()) {
+            // prepare the statement
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            // execute the query
+            stmt.executeUpdate();
+
+            // close the statement
+            stmt.close();
+            con.close();
+            db.close();
+
+            // return success message
+            return "Employee successfully deleted!";
+        } catch (Exception e) {
+            // throw any errors occurred
+            throw new Exception(e.getMessage());
+        }
+    }
+
+    public String updateEmployee(String sin, String firstName, String middleName, String lastName,
+                                 String streetNumber, String streetName, String aptNumber,
+                                 String city, String province, String postalCode,
+                                 int hotelNum, int chainId) throws Exception {
+
+        // sql query
+        String sql = "UPDATE hotel_management.employee SET " +
+                "first_name = '" + firstName + "', " +
+                "middle_name = '" + middleName + "', " +
+                "last_name = '" + lastName + "', " +
+                "address_street_number = '" + streetNumber + "', " +
+                "address_street_name = '" + streetName + "', " +
+                "address_street_apt_number = '" + aptNumber + "', " +
+                "address_city = '" + city + "', " +
+                "address_province = '" + province + "', " +
+                "address_postal_code = '" + postalCode + "', " +
+                "hotel_num = " + hotelNum + ", " +
+                "chain_id = " + chainId + " " +
+                "WHERE sin = '" + sin + "'";
+        // database connection object
+        ConnectionDB db = new ConnectionDB();
+
+        // try connect to database, catch any exceptions
+        try (Connection con = db.getConnection()) {
+            // prepare the statement
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            // execute the query
+            stmt.executeUpdate();
+
+            // close the statement
+            stmt.close();
+            con.close();
+            db.close();
+
+            // return success message
+            return "Employee successfully updated!";
+        } catch (Exception e) {
+            // throw any errors occurred
+            throw new Exception(e.getMessage());
+        }
+    }
 }
