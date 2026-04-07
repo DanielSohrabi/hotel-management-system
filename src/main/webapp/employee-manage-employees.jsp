@@ -168,6 +168,7 @@
             </div>
             <form method="POST" action="employee-create-employees.jsp">
                 <div class="modal-body">
+                    <input type="hidden" value="<%= employeeId %>" name="employee_id" />
                     <div class="mb-3">
                         <label class="form-label">SIN</label>
                         <input type="text" class="form-control" name="sin" id="create_sin_form" />

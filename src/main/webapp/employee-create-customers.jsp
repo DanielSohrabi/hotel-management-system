@@ -30,5 +30,5 @@
         throw new RuntimeException(e);
     }
 
-    response.sendRedirect("employee-manage-customers.jsp" + employeeId);
+    response.sendRedirect("employee-manage-customers.jsp");
 %>
