@@ -102,4 +102,53 @@ public class BookingService {
             throw new Exception(e.getMessage());
         }
     }
+
+    /**
+     * Method to create a new booking in the database
+     *
+     * @param booking object to be inserted into database
+     * @return generated booking_id from database
+     * @throws Exception when trying to connect to database
+     */
+    public Integer createBooking(Booking booking) throws Exception {
+
+        // sql query
+        String sql = "INSERT INTO hotel_management.booking (start_date, end_date, customer_id, room_num, hotel_num, chain_id) " +
+                "VALUES (?, ?, ?, ?, ?, ?) RETURNING booking_id";
+
+        ConnectionDB db = new ConnectionDB();
+
+        // try connect to database, catch any exceptions
+        try (Connection con = db.getConnection()) {
+            // prepare the statement
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            stmt.setDate(1, booking.getStartDate());
+            stmt.setDate(2, booking.getEndDate());
+            stmt.setInt(3, booking.getCustomerId());
+            stmt.setInt(4, booking.getRoomNum());
+            stmt.setInt(5, booking.getHotelNum());
+            stmt.setInt(6, booking.getChainId());
+
+            // get the results from executing the query
+            ResultSet rs = stmt.executeQuery();
+
+            // get the generated renting_id
+            rs.next();
+            Integer bookingId = rs.getInt("booking_id");
+
+            // close the result set
+            rs.close();
+            // close the statement
+            stmt.close();
+            con.close();
+            db.close();
+
+            // return the generated renting_id
+            return bookingId;
+        } catch (Exception e) {
+            // throw any errors occurred
+            throw new Exception(e.getMessage());
+        }
+    }
 }
