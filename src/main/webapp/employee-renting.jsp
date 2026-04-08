@@ -1,10 +1,10 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="com.demo.Booking" %>
-<%@ page import="com.demo.BookingService" %>
-<%@ page import="com.demo.Renting" %>
-<%@ page import="com.demo.RentingService" %>
-<%@ page import="com.demo.RentingBooking" %>
-<%@ page import="com.demo.RentingBookingService" %>
+<%@ page import="com.demo.objects.Booking" %>
+<%@ page import="com.demo.services.BookingService" %>
+<%@ page import="com.demo.objects.Renting" %>
+<%@ page import="com.demo.services.RentingService" %>
+<%@ page import="com.demo.objects.RentingBooking" %>
+<%@ page import="com.demo.services.RentingBookingService" %>
 
 <%
     String bookingId = request.getParameter("booking_id");

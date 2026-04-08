@@ -1,4 +1,7 @@
-package com.demo;
+package com.demo.services;
+
+import com.demo.ConnectionDB;
+import com.demo.objects.Employee;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,28 +19,20 @@ public class EmployeeService {
      */
     public List<Employee> getEmployees() throws Exception {
 
-        // sql query
         String sql = "SELECT sin, first_name, middle_name, last_name, " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, " +
                 "hotel_num, chain_id FROM hotel_management.employee";
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // data structure to keep all employees retrieved from database
         List<Employee> employees = new ArrayList<>();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
-            // iterate through the result set
             while (rs.next()) {
-                // create new employee object
                 Employee employee = new Employee(
                         rs.getString("sin"),
                         rs.getString("first_name"),
@@ -56,21 +51,24 @@ public class EmployeeService {
                 employees.add(employee);
             }
 
-            // close the result set
             rs.close();
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return the employees retrieved from database
             return employees;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+
+    /**
+     * Method to get an employee by its id
+     *
+     * @return Employee from the database
+     * @throws Exception when trying to connect to database
+     */
     public Employee getEmployeeById(String sin) throws Exception {
 
         String sql = "SELECT sin, first_name, middle_name, last_name, " +
@@ -116,9 +114,15 @@ public class EmployeeService {
         }
     }
 
+
+    /**
+     * Method to create an employee in the database
+     *
+     * @return Employee from the database
+     * @throws Exception when trying to connect to database
+     */
     public int createEmployee(Employee employee) throws Exception {
 
-        // sql query
         String sql = "INSERT INTO hotel_management.employee (sin, first_name, middle_name, last_name, " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, hotel_num, chain_id) " +
@@ -135,68 +139,64 @@ public class EmployeeService {
                 employee.getAddressPostalCode() + "', " +
                 employee.getHotelNum() + ", " +
                 employee.getChainId() + ")";
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // execute the query
             stmt.executeUpdate();
 
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return success
             return 1;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to delete an employee from the database
+     *
+     * @return Employee from the database
+     * @throws Exception when trying to connect to database
+     */
     public String deleteEmployeeById(String sin) throws Exception {
 
-        // sql query
         String sql = "DELETE FROM hotel_management.employee WHERE sin = '" + sin + "'";
 
         String sql_employee_role = "DELETE FROM hotel_management.employee_role WHERE sin = '" + sin + "'";
         String sql_employee_renting = "DELETE FROM hotel_management.employee_role WHERE sin = '" + sin + "'";
 
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // execute the query
             stmt.executeUpdate();
 
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return success message
             return "Employee successfully deleted!";
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to update an employee in the database
+     *
+     * @return String success messaage
+     * @throws Exception when trying to connect to database
+     */
     public String updateEmployee(String sin, String firstName, String middleName, String lastName,
                                  String streetNumber, String streetName, String aptNumber,
                                  String city, String province, String postalCode,
                                  int hotelNum, int chainId) throws Exception {
 
-        // sql query
         String sql = "UPDATE hotel_management.employee SET " +
                 "first_name = '" + firstName + "', " +
                 "middle_name = '" + middleName + "', " +
@@ -210,26 +210,19 @@ public class EmployeeService {
                 "hotel_num = " + hotelNum + ", " +
                 "chain_id = " + chainId + " " +
                 "WHERE sin = '" + sin + "'";
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // execute the query
             stmt.executeUpdate();
 
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return success message
-            return "Employee successfully updated!";
+            return "Employee updated.";
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }

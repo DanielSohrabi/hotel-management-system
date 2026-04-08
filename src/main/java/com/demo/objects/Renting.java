@@ -1,10 +1,7 @@
-package com.demo;
+package com.demo.objects;
 
 import java.sql.Date;
 
-/**
- * Renting class to save renting information
- */
 public class Renting {
 
     private int renting_id;
@@ -29,7 +26,6 @@ public class Renting {
         this.chain_id = chain_id;
     }
 
-    /* Getters */
     public int getRentingId() { return this.renting_id; }
     public boolean getHasPaid() { return this.has_paid; }
     public Date getCheckinDate() { return this.checkin_date; }
@@ -40,5 +36,4 @@ public class Renting {
     public int getHotelNum() { return this.hotel_num; }
     public int getChainId() { return this.chain_id; }
 
-    /* Setters */
 }

@@ -1,5 +1,5 @@
-<%@ page import="com.demo.HotelService" %>
-<%@ page import="com.demo.Hotel" %>
+<%@ page import="com.demo.services.HotelService" %>
+<%@ page import="com.demo.objects.Hotel" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%

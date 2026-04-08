@@ -1,4 +1,7 @@
-package com.demo;
+package com.demo.services;
+
+import com.demo.ConnectionDB;
+import com.demo.objects.RentingBooking;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,34 +18,34 @@ public class RentingBookingService {
      */
     public String createRentingBooking(RentingBooking rentingBooking) throws Exception {
 
-        // sql query
         String sql = "INSERT INTO hotel_management.renting_booking (booking_id, renting_id) " +
                 "VALUES (" +
                 rentingBooking.getBookingId() + ", " +
                 rentingBooking.getRentingId() + ")";
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // execute the query
             stmt.executeUpdate();
 
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return success message
             return "RentingBooking successfully created!";
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
+
+    /**
+     * Method to create a new renting_booking in the database
+     *
+     * @param bookingId checking if the bookingId has a renting
+     * @return boolean determining if a renting has been created for this booking
+     * @throws Exception when trying to connect to database
+     */
     public boolean isBookingRented(int bookingId) throws Exception {
 
         String sql = "SELECT booking_id FROM hotel_management.renting_booking WHERE booking_id = " + bookingId;

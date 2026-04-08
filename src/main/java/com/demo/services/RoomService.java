@@ -1,4 +1,8 @@
-package com.demo;
+package com.demo.services;
+
+import com.demo.ConnectionDB;
+import com.demo.objects.Room;
+import com.demo.objects.RoomSearchResult;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -18,26 +22,18 @@ public class RoomService {
      */
     public List<Room> getRoomsByHotel(int hotelNum, int chainId) throws Exception {
 
-        // sql query
         String sql = "SELECT room_num, hotel_num, chain_id, price, capacity, view_type, is_extendable " +
                 "FROM hotel_management.room WHERE hotel_num = " + hotelNum + " AND chain_id = " + chainId;
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // data structure to keep all rooms retrieved from database
         List<Room> rooms = new ArrayList<>();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
-            // iterate through the result set
             while (rs.next()) {
-                // create new room object
                 Room room = new Room(
                         rs.getInt("room_num"),
                         rs.getInt("hotel_num"),
@@ -51,17 +47,13 @@ public class RoomService {
                 rooms.add(room);
             }
 
-            // close the result set
             rs.close();
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return the rooms retrieved from database
             return rooms;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
@@ -70,7 +62,7 @@ public class RoomService {
     /**
      * Method to get list of all room capacities
      *
-     * @return List of grades from database
+     * @return List of room capacities for all rooms
      * @throws Exception when trying to connect to database
      */
     public List<Integer> getRoomCapacities() throws Exception {
@@ -97,11 +89,16 @@ public class RoomService {
             db.close();
             return roomCapacities;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to create a room in the database
+     *
+     * @return int the success status of the creation
+     * @throws Exception when trying to connect to database
+     */
     public int createRoom(Room room) throws Exception {
 
         String sql = "INSERT INTO hotel_management.room (room_num, hotel_num, chain_id, price, capacity, view_type, is_extendable) VALUES (" +
@@ -129,6 +126,12 @@ public class RoomService {
         }
     }
 
+    /**
+     * Method to update a room in the database
+     *
+     * @return String the success status of the creation
+     * @throws Exception when trying to connect to database
+     */
     public String updateRoom(Room room) throws Exception {
 
         String sql = "UPDATE hotel_management.room SET " +
@@ -150,12 +153,18 @@ public class RoomService {
             con.close();
             db.close();
 
-            return "Room successfully updated!";
+            return "Room updated.";
         } catch (Exception e) {
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to delete a room in the database
+     *
+     * @return String the success status of the deletion
+     * @throws Exception when trying to connect to database
+     */
     public String deleteRoom(int roomNum, int hotelNum, int chainId) throws Exception {
 
         String sql = "DELETE FROM hotel_management.room WHERE room_num = " +
@@ -172,13 +181,11 @@ public class RoomService {
             con.close();
             db.close();
 
-            return "Room successfully deleted!";
+            return "Room deleted.";
         } catch (Exception e) {
             throw new Exception(e.getMessage());
         }
     }
-
-
 
 
     /**

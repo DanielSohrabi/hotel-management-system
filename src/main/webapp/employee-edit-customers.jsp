@@ -1,4 +1,4 @@
-<%@ page import="com.demo.CustomerService" %>
+<%@ page import="com.demo.services.CustomerService" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%

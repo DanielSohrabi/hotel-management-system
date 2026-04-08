@@ -1,4 +1,4 @@
-package com.demo;
+package com.demo.objects;
 
 public class RoomSearchResult {
 
@@ -73,6 +73,5 @@ public class RoomSearchResult {
     public double getPrice() {
         return price;
     }
-
 
 }

@@ -1,4 +1,7 @@
-package com.demo;
+package com.demo.services;
+
+import com.demo.ConnectionDB;
+import com.demo.objects.Customer;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,28 +19,20 @@ public class CustomerService {
      */
     public List<Customer> getCustomers() throws Exception {
 
-        // sql query
         String sql = "SELECT customer_id, id_type, id_num, first_name, middle_name, last_name, " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, date_of_registration " +
                 "FROM hotel_management.customer";
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // data structure to keep all customers retrieved from database
         List<Customer> customers = new ArrayList<>();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
-            // iterate through the result set
             while (rs.next()) {
-                // create new customer object
                 Customer customer = new Customer(
                         rs.getInt("customer_id"),
                         rs.getString("id_type"),
@@ -57,37 +52,34 @@ public class CustomerService {
                 customers.add(customer);
             }
 
-            // close the result set
             rs.close();
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return the customers retrieved from database
             return customers;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to get a customer by its id
+     *
+     * @return  Customer from database
+     * @throws Exception when trying to connect to database
+     */
     public Customer getCustomerById(int customerId) throws Exception {
 
-        // sql query
         String sql = "SELECT customer_id, id_type, id_num, first_name, middle_name, last_name, " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, date_of_registration " +
                 "FROM hotel_management.customer WHERE customer_id = " + customerId;
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
@@ -119,44 +111,46 @@ public class CustomerService {
             db.close();
             return null;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to delete a customer from the database by its id
+     *
+     * @return  String with message
+     * @throws Exception when trying to connect to database
+     */
     public String deleteCustomerById(int customerId) throws Exception {
 
-        // sql query
         String sql = "DELETE FROM hotel_management.customer WHERE customer_id = " + customerId;
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // execute the query
             stmt.executeUpdate();
 
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return success message
-            return "Customer successfully deleted!";
+            return "Customer deleted.";
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to update a customer in the database
+     *
+     * @return  String success statement
+     * @throws Exception when trying to connect to database
+     */
     public String updateCustomer(String firstName, String middleName, String lastName, String idType, String idNum,
                                  String streetNumber, String streetName, String aptNumber,
                                  String city, String province, String postalCode, int customerId) throws Exception {
 
-        // sql query
         String sql = "UPDATE hotel_management.customer SET " +
                 "first_name = '" + firstName + "', " +
                 "middle_name = '" + middleName + "', " +
@@ -170,33 +164,31 @@ public class CustomerService {
                 "address_province = '" + province + "', " +
                 "address_postal_code = '" + postalCode + "' " +
                 "WHERE customer_id = " + customerId;
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // execute the query
             stmt.executeUpdate();
 
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return success message
-            return "Customer successfully updated!";
+            return "Customer updated.";
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to create a customer in the database
+     *
+     * @return  int the id of the customer that was created
+     * @throws Exception when trying to connect to database
+     */
     public int createCustomer(Customer customer) throws Exception {
 
-        // sql query
         String sql = "INSERT INTO hotel_management.customer (id_type, id_num, first_name, middle_name, last_name, " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, date_of_registration) " +
@@ -213,32 +205,23 @@ public class CustomerService {
                 customer.getAddressProvince() + "', '" +
                 customer.getAddressPostalCode() + "', '" +
                 customer.getDateOfRegistration() + "') RETURNING customer_id";
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
-            // get the generated customer_id
             rs.next();
             int customerId = rs.getInt("customer_id");
 
-            // close the result set
             rs.close();
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return the generated customer_id
             return customerId;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }

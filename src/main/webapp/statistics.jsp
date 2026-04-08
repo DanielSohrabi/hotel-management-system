@@ -1,7 +1,7 @@
-<%@ page import="com.demo.RoomsByArea" %>
+<%@ page import="com.demo.objects.RoomsByArea" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.demo.AnalyticsService" %>
-<%@ page import="com.demo.HotelCapacity" %>
+<%@ page import="com.demo.services.AnalyticsService" %>
+<%@ page import="com.demo.objects.HotelCapacity" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
 

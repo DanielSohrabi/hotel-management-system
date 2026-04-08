@@ -1,4 +1,4 @@
-package com.demo;
+package com.demo.objects;
 
 public class HotelChain {
 
@@ -29,31 +29,24 @@ public class HotelChain {
     public int getChainId() {
         return chain_id;
     }
-
     public String getOfficeStreetNumber() {
         return office_street_number;
     }
-
     public String getOfficeStreetName() {
         return office_street_name;
     }
-
     public String getOfficeCity() {
         return office_city;
     }
-
     public String getOfficeProvince() {
         return office_province;
     }
-
     public String getOfficePostalCode() {
         return office_postal_code;
     }
-
     public int getNumHotels() {
         return num_hotels;
     }
-
     public String getName() {
         return name;
     }

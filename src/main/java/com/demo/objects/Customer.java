@@ -1,10 +1,8 @@
-package com.demo;
+package com.demo.objects;
 
 import java.sql.Date;
 
-/**
- * Customer class to save customer information
- */
+
 public class Customer {
 
     private int customer_id;
@@ -24,6 +22,7 @@ public class Customer {
     public Customer(int customer_id, String id_type, String id_num, String first_name, String middle_name, String last_name,
                     String address_street_number, String address_street_name, String address_street_apt_number,
                     String address_city, String address_province, String address_postal_code, Date date_of_registration) {
+
         this.customer_id = customer_id;
         this.id_type = id_type;
         this.id_num = id_num;
@@ -47,7 +46,6 @@ public class Customer {
         this.date_of_registration = date_of_registration;
     }
 
-    /* Getters */
     public int getCustomerId() { return this.customer_id; }
     public String getIdType() { return this.id_type; }
     public String getIdNum() { return this.id_num; }
@@ -63,5 +61,4 @@ public class Customer {
     public Date getDateOfRegistration() { return this.date_of_registration; }
     public String getFullName() { return this.first_name + " " + this.middle_name + " " + this.last_name; }
 
-    /* Setters */
 }

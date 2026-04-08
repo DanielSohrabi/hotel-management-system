@@ -1,4 +1,4 @@
-package com.demo;
+package com.demo.objects;
 
 public class RentingBooking {
 
@@ -10,9 +10,7 @@ public class RentingBooking {
         this.renting_id = renting_id;
     }
 
-    /* Getters */
     public int getBookingId() { return this.booking_id; }
     public int getRentingId() { return this.renting_id; }
 
-    /* Setters */
 }

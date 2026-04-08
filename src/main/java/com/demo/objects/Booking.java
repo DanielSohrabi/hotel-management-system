@@ -1,10 +1,8 @@
-package com.demo;
+package com.demo.objects;
 
 import java.sql.Date;
 
-/**
- * Booking class to save booking information
- */
+
 public class Booking {
 
     private Integer booking_id;
@@ -25,7 +23,6 @@ public class Booking {
         this.chain_id = chain_id;
     }
 
-    /* Getters */
     public Integer getBookingId() { return this.booking_id; }
     public Date getStartDate() { return this.start_date; }
     public Date getEndDate() { return this.end_date; }
