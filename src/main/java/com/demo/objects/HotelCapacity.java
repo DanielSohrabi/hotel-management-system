@@ -1,4 +1,4 @@
-package com.demo;
+package com.demo.objects;
 
 public class HotelCapacity {
     private Integer chain_id;

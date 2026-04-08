@@ -1,8 +1,6 @@
-package com.demo;
+package com.demo.objects;
 
-/**
- * Employee class to save employee information
- */
+
 public class Employee {
 
     private String sin;
@@ -22,6 +20,7 @@ public class Employee {
                     String address_street_number, String address_street_name, String address_street_apt_number,
                     String address_city, String address_province, String address_postal_code,
                     int hotel_num, int chain_id) {
+
         this.sin = sin;
         this.first_name = first_name;
         if (middle_name != null) {
@@ -44,7 +43,6 @@ public class Employee {
         this.chain_id = chain_id;
     }
 
-    /* Getters */
     public String getSin() { return this.sin; }
     public String getFirstName() { return this.first_name; }
     public String getMiddleName() { return this.middle_name; }
@@ -59,5 +57,4 @@ public class Employee {
     public int getHotelNum() { return this.hotel_num; }
     public int getChainId() { return this.chain_id; }
 
-    /* Setters */
 }

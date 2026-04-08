@@ -1,4 +1,7 @@
-package com.demo;
+package com.demo.services;
+
+import com.demo.objects.Booking;
+import com.demo.ConnectionDB;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,26 +20,18 @@ public class BookingService {
      */
     public List<Booking> getBookingsByHotel(int hotelNum, int chainId) throws Exception {
 
-        // sql query
         String sql = "SELECT booking_id, start_date, end_date, customer_id, room_num, hotel_num, chain_id " +
                 "FROM hotel_management.booking WHERE hotel_num = " + hotelNum + " AND chain_id = " + chainId;
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // data structure to keep all bookings retrieved from database
         List<Booking> bookings = new ArrayList<>();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
-            // iterate through the result set
             while (rs.next()) {
-                // create new booking object
                 Booking booking = new Booking(
                         rs.getInt("booking_id"),
                         rs.getDate("start_date"),
@@ -50,21 +45,23 @@ public class BookingService {
                 bookings.add(booking);
             }
 
-            // close the result set
             rs.close();
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return the bookings retrieved from database
             return bookings;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to get a booking by its id
+     *
+     * @param bookingId id to search for
+     * @return List of bookings from database
+     */
     public Booking getBookingById(int bookingId) throws Exception {
 
         String sql = "SELECT booking_id, start_date, end_date, customer_id, room_num, hotel_num, chain_id " +
@@ -112,15 +109,12 @@ public class BookingService {
      */
     public Integer createBooking(Booking booking) throws Exception {
 
-        // sql query
         String sql = "INSERT INTO hotel_management.booking (start_date, end_date, customer_id, room_num, hotel_num, chain_id) " +
                 "VALUES (?, ?, ?, ?, ?, ?) RETURNING booking_id";
 
         ConnectionDB db = new ConnectionDB();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
             stmt.setDate(1, booking.getStartDate());
@@ -130,24 +124,18 @@ public class BookingService {
             stmt.setInt(5, booking.getHotelNum());
             stmt.setInt(6, booking.getChainId());
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
-            // get the generated renting_id
             rs.next();
             Integer bookingId = rs.getInt("booking_id");
 
-            // close the result set
             rs.close();
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return the generated renting_id
             return bookingId;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }

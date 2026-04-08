@@ -1,5 +1,5 @@
-<%@ page import="com.demo.CustomerService" %>
-<%@ page import="com.demo.Customer" %>
+<%@ page import="com.demo.services.CustomerService" %>
+<%@ page import="com.demo.objects.Customer" %>
 <%@ page import="java.sql.Date" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
@@ -16,6 +16,7 @@
     String city = request.getParameter("address_city");
     String province = request.getParameter("address_province");
     String postalCode = request.getParameter("address_postal_code");
+    String employeeId = request.getParameter("employee_id_");
 
     Date dateOfRegistration = new Date(System.currentTimeMillis());
 
@@ -30,5 +31,5 @@
         throw new RuntimeException(e);
     }
 
-    response.sendRedirect("employee-manage-customers.jsp");
+    response.sendRedirect("employee-manage-customers.jsp?employee_id=" + employeeId);
 %>

@@ -1,9 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="com.demo.RoomService" %>
+<%@ page import="com.demo.services.RoomService" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.demo.HotelService" %>
-<%@ page import="com.demo.HotelChainService" %>
-<%@ page import="com.demo.RoomSearchResult" %>
+<%@ page import="com.demo.services.HotelService" %>
+<%@ page import="com.demo.services.HotelChainService" %>
+<%@ page import="com.demo.objects.RoomSearchResult" %>
 <%@ page import="java.sql.Date" %>
 
 <%

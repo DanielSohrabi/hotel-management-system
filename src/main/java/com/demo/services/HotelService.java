@@ -1,4 +1,7 @@
-package com.demo;
+package com.demo.services;
+
+import com.demo.ConnectionDB;
+import com.demo.objects.Hotel;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,51 +12,46 @@ import java.util.List;
 public class HotelService {
 
     /**
-     * Method to get all grades from the database
+     * Method to get all cities where hotels are in
      *
-     * @return List of grades from database
+     * @return List of cities from the database
      * @throws Exception when trying to connect to database
      */
     public List<String> getCities() throws Exception {
 
-        // sql query
         String sql = "SELECT DISTINCT address_city FROM hotel_management.hotel ORDER BY address_city DESC";
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // data structure to keep all grades retrieved from database
         List<String> cities = new ArrayList<>();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
 
-            // iterate through the result set
             while (rs.next()) {
-                // create new grade object
                 String city = rs.getString("address_city");
                 cities.add(city);
             }
 
-            //close the result set
             rs.close();
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return the grades retrieved from database
             return cities;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
+
+    /**
+     * Method to get a hotel by its id
+     *
+     * @return Hotel
+     * @throws Exception when trying to connect to database
+     */
 
     public Hotel getHotelById(int hotelNum, int chainId) throws Exception {
 
@@ -105,6 +103,12 @@ public class HotelService {
         }
     }
 
+    /**
+     * Method to create a hotel
+     *
+     * @return int the id of the hotel
+     * @throws Exception when trying to connect to database
+     */
     public int createHotel(Hotel hotel) throws Exception {
 
         String sql = "INSERT INTO hotel_management.hotel (hotel_num, chain_id, rating,  " +
@@ -139,31 +143,29 @@ public class HotelService {
         }
     }
 
+    /**
+     * Method to get all the hotels belong to a specific chain
+     *
+     * @return List of hotels
+     * @throws Exception when trying to connect to database
+     */
     public List<Hotel> getHotelsByChain(int chainId) throws Exception {
 
-        // sql query
         String sql = "SELECT hotel_num, chain_id, rating, " +
                 "address_street_number, address_street_name, address_street_apt_number, " +
                 "address_city, address_province, address_postal_code, contact_email, manager_sin, name " +
                 "FROM hotel_management.hotel WHERE chain_id = " + chainId;
 
-        // database connection object
         ConnectionDB db = new ConnectionDB();
 
-        // data structure to keep all hotels retrieved from database
         List<Hotel> hotels = new ArrayList<>();
 
-        // try connect to database, catch any exceptions
         try (Connection con = db.getConnection()) {
-            // prepare the statement
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // get the results from executing the query
             ResultSet rs = stmt.executeQuery();
 
-            // iterate through the result set
             while (rs.next()) {
-                // create new hotel object
                 Hotel hotel = new Hotel(
                         rs.getInt("hotel_num"),
                         rs.getInt("chain_id"),
@@ -182,27 +184,28 @@ public class HotelService {
                 hotels.add(hotel);
             }
 
-            // close the result set
             rs.close();
-            // close the statement
             stmt.close();
             con.close();
             db.close();
 
-            // return the hotels retrieved from database
             return hotels;
         } catch (Exception e) {
-            // throw any errors occurred
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to update a hotel in the database
+     *
+     * @return List of hotels
+     * @throws Exception when trying to connect to database
+     */
     public String updateHotel(int hotelNum, int chainId, int rating,
                               String streetNumber, String streetName, String aptNumber,
                               String city, String province, String postalCode,
                               String contactEmail, String managerSin, String name) throws Exception {
 
-        // SQL query
         String sql = "UPDATE hotel_management.hotel SET " +
                 "rating = " + rating + ", " +
                 "address_street_number = '" + streetNumber + "', " +
@@ -227,12 +230,18 @@ public class HotelService {
             con.close();
             db.close();
 
-            return "Hotel successfully updated!";
+            return "Hotel updated";
         } catch (Exception e) {
             throw new Exception(e.getMessage());
         }
     }
 
+    /**
+     * Method to delete a hotel from the database
+     *
+     * @return List of hotels
+     * @throws Exception when trying to connect to database
+     */
     public String deleteHotel(int hotelNum, int chainId) throws Exception {
 
         String sql = "DELETE FROM hotel_management.hotel WHERE hotel_num = " +

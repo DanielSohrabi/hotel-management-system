@@ -1,7 +1,7 @@
-<%@ page import="com.demo.CustomerService" %>
-<%@ page import="com.demo.EmployeeService" %>
-<%@ page import="com.demo.HotelService" %>
-<%@ page import="com.demo.RoomService" %>
+<%@ page import="com.demo.services.CustomerService" %>
+<%@ page import="com.demo.services.EmployeeService" %>
+<%@ page import="com.demo.services.HotelService" %>
+<%@ page import="com.demo.services.RoomService" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%

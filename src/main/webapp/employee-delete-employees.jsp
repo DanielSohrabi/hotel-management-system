@@ -1,5 +1,5 @@
-<%@ page import="com.demo.CustomerService" %>
-<%@ page import="com.demo.EmployeeService" %>
+<%@ page import="com.demo.services.CustomerService" %>
+<%@ page import="com.demo.services.EmployeeService" %>
 <%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 

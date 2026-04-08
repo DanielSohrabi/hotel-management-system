@@ -1,12 +1,12 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="com.demo.Employee" %>
-<%@ page import="com.demo.EmployeeService" %>
-<%@ page import="com.demo.Customer" %>
-<%@ page import="com.demo.CustomerService" %>
-<%@ page import="com.demo.Room" %>
-<%@ page import="com.demo.RoomService" %>
-<%@ page import="com.demo.Renting" %>
-<%@ page import="com.demo.RentingService" %>
+<%@ page import="com.demo.objects.Employee" %>
+<%@ page import="com.demo.services.EmployeeService" %>
+<%@ page import="com.demo.objects.Customer" %>
+<%@ page import="com.demo.services.CustomerService" %>
+<%@ page import="com.demo.objects.Room" %>
+<%@ page import="com.demo.services.RoomService" %>
+<%@ page import="com.demo.objects.Renting" %>
+<%@ page import="com.demo.services.RentingService" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.sql.Date" %>
 

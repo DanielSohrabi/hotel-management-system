@@ -1,8 +1,8 @@
-<%@ page import="com.demo.HotelService" %>
-<%@ page import="com.demo.Employee" %>
+<%@ page import="com.demo.services.HotelService" %>
+<%@ page import="com.demo.objects.Employee" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.demo.EmployeeService" %>
-<%@ page import="com.demo.Hotel" %>
+<%@ page import="com.demo.services.EmployeeService" %>
+<%@ page import="com.demo.objects.Hotel" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
