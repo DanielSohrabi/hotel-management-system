@@ -17,7 +17,6 @@
         RoomService roomService = new RoomService();
 
         Room updatedRoom = new Room(roomNum, hotelNum, chainId, price, capacity, viewType, isExtendable);
-
         roomService.updateRoom(updatedRoom);
 
     } catch (Exception e) {

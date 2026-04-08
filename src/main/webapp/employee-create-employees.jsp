@@ -13,8 +13,8 @@
     String city = request.getParameter("address_city");
     String province = request.getParameter("address_province");
     String postalCode = request.getParameter("address_postal_code");
-    int hotelNum = Integer.parseInt(request.getParameter("hotel_num"));
-    int chainId = Integer.parseInt(request.getParameter("chain_id"));
+    int hotelNum = Integer.valueOf(request.getParameter("hotel_num"));
+    int chainId = Integer.valueOf(request.getParameter("chain_id"));
 
     String employeeId = request.getParameter("employee_id");
 

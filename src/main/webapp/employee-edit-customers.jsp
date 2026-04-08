@@ -15,8 +15,7 @@
     String province = request.getParameter("address_province");
     String postalCode = request.getParameter("address_postal_code");
 
-    String employeeId = request.getParameter("employe_id_");
-
+    String employeeId = request.getParameter("employee_id_");
 
     try {
         CustomerService customerService = new CustomerService();

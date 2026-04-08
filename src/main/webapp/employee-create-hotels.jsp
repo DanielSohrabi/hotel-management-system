@@ -3,9 +3,9 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%
-    int hotelNum = Integer.parseInt(request.getParameter("hotel_num"));
-    int chainId = Integer.parseInt(request.getParameter("chain_id"));
-    int rating = Integer.parseInt(request.getParameter("rating"));
+    int hotelNum = Integer.valueOf(request.getParameter("hotel_num"));
+    int chainId = Integer.valueOf(request.getParameter("chain_id"));
+    int rating = Integer.valueOf(request.getParameter("rating"));
     String name = request.getParameter("name");
     String managerSin = request.getParameter("manager_sin");
     String contactEmail = request.getParameter("contact_email");

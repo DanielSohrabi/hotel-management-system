@@ -60,7 +60,7 @@
     function goToDashboard() {
         const customerId = document.getElementById("customerSelect").value;
         if (!customerId) {
-            alert("Please select a customer.");
+            alert("please select customer");
             return;
         }
         window.location.href = "customer-dashboard.jsp?customer_id=" + customerId;

@@ -70,14 +70,14 @@
     <img src="..." class="card-img-top" alt="...">
     <div class="card-body">
       <h5 class="card-title">Booking #<%= booking.getBookingId() %></h5>
-      <p><strong>Customer ID:</strong> <%= booking.getCustomerId() %></p>
-      <p><strong>Room:</strong> <%= booking.getRoomNum() %></p>
-      <p><strong>Check In:</strong> <%= booking.getStartDate() %></p>
-      <p><strong>Check Out:</strong> <%= booking.getEndDate() %></p>
+      <p>Customer ID: <%= booking.getCustomerId() %></p>
+      <p>Room: <%= booking.getRoomNum() %></p>
+      <p>Check In: <%= booking.getStartDate() %></p>
+      <p>Check Out: <%= booking.getEndDate() %></p>
       <% if (!isRented) { %>
       <button type="button" class="btn btn-dark" onclick="goToDashboard(<%= booking.getBookingId() %>, '<%= employeeId %>')">Rent</button>
       <% } else { %>
-      <p>Already Rented</p>
+      <p>Booking is rented</p>
       <% } %>
     </div>
   </div>
