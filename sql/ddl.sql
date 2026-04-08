@@ -302,7 +302,7 @@ CREATE TABLE hotel_management.booking (
 );
 
 INSERT INTO hotel_management.booking (start_date, end_date, customer_id, room_num, hotel_num, chain_id) VALUES
-    ('2026-04-05', '2026-04-12', 2, 103, 2, 2),
+    ('2026-04-05', '2026-04-12', 2, 103, 1, 1),
     ('2026-04-01', '2026-04-10', 3, 104, 3, 3),
     ('2026-04-07', '2026-04-20', 4, 101, 1, 4),
     ('2026-04-08', '2026-04-15', 1, 105, 2, 5),

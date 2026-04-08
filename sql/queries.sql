@@ -14,9 +14,9 @@ WHERE price = (SELECT MIN(price) from hotel_management.room)
 SELECT DISTINCT address_city
 FROM hotel_management.hotel
 
---All bookings upcoming for today for the hotel where an employee works
+--All bookings at the hotel an employee works at after a certain date
 SELECT start_date, end_date, room_num
 FROM (hotel_management.booking NATURAL JOIN hotel_management.hotel)
-WHERE start_date = CURRENT_DATE AND name IN(SELECT name as hotel_name
-                                            FROM hotel_management.hotel NATURAL JOIN hotel_management.employee
-                                            WHERE sin = '100000011')
+WHERE start_date >= '2026-04-05' AND (hotel_num, chain_id) IN (SELECT hotel_num, chain_id
+                                                                FROM hotel_management.employee
+                                                                WHERE sin = '100000011')
