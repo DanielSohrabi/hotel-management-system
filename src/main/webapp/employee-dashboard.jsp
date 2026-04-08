@@ -22,55 +22,64 @@
 <html>
 <head>
   <title>Bookings</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
-    }
-    h1 {
-      margin-bottom: 20px;
-    }
-    .cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .card {
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      padding: 16px;
-      width: 250px;
-      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
-    }
-    .card h3 {
-      margin-top: 0;
-    }
-    .card p {
-      margin: 4px 0;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
 </head>
 <body>
 
-<h1>Bookings for Hotel <%= employee.getHotelNum() %></h1>
-<button onclick="goToDirectRent(<%= employeeId %>">New Renting (No Booking)</button>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand text-white" href="employee-dashboard.jsp?employee_id=<%= employeeId %>">Employee Dashboard</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarText">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-<div class="cards">
+        <li class="nav-item">
+          <a class="nav-link active text-white" href="employee-manage-customers.jsp?employee_id=<%= employeeId %>">Manage Customers</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active text-white" href="employee-manage-employees.jsp?employee_id=<%= employeeId %>">Manage Employees</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active text-white" href="employee-manage-hotels.jsp?employee_id=<%= employeeId %>">Manage Hotels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active text-white" href="employee-manage-rooms.jsp?employee_id=<%= employeeId %>">Manage Rooms</a>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<div class="m-5 d-flex justify-content-between align-items-center">
+<h1>Bookings for Hotel <%= employee.getHotelNum() %></h1>
+<button type="button" class="btn btn-dark" onclick="goToDirectRent(<%= employeeId %>)">New Renting (No Booking)</button>
+  <a href="employee-login.jsp" type="button" class="btn btn-dark">Log Out</a>
+</div>
+
+<div class="cards mx-3 justify-content-center align-items-center ">
   <%
     for (Booking booking : bookings) {
       boolean isRented = rentingBookingService.isBookingRented(booking.getBookingId());
   %>
-  <div class="card">
-    <h3>Booking #<%= booking.getBookingId() %></h3>
-    <p><strong>Customer ID:</strong> <%= booking.getCustomerId() %></p>
-    <p><strong>Room:</strong> <%= booking.getRoomNum() %></p>
-    <p><strong>Check In:</strong> <%= booking.getStartDate() %></p>
-    <p><strong>Check Out:</strong> <%= booking.getEndDate() %></p>
-    <% if (!isRented) { %>
-    <button onclick="goToDashboard(<%= booking.getBookingId() %>, '<%= employeeId %>')">Rent</button>
-    <% } else { %>
-    <p>Already Rented</p>
-    <% } %>
+
+  <div class="card" style="width: 18rem;">
+    <img src="..." class="card-img-top" alt="...">
+    <div class="card-body">
+      <h5 class="card-title">Booking #<%= booking.getBookingId() %></h5>
+      <p><strong>Customer ID:</strong> <%= booking.getCustomerId() %></p>
+      <p><strong>Room:</strong> <%= booking.getRoomNum() %></p>
+      <p><strong>Check In:</strong> <%= booking.getStartDate() %></p>
+      <p><strong>Check Out:</strong> <%= booking.getEndDate() %></p>
+      <% if (!isRented) { %>
+      <button type="button" class="btn btn-dark" onclick="goToDashboard(<%= booking.getBookingId() %>, '<%= employeeId %>')">Rent</button>
+      <% } else { %>
+      <p>Already Rented</p>
+      <% } %>
+    </div>
   </div>
   <%
     }
@@ -79,6 +88,9 @@
 
 </body>
 </html>
+
+
+<script src="assets/bootstrap/js/bootstrap.min.js"></script>
 
 <script>
   function goToDirectRent(employee_id) {

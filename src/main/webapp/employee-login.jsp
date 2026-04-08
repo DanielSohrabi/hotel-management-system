@@ -45,6 +45,9 @@
           <button class="btn btn-primary w-100" onclick="goToDashboard()">
             Continue
           </button>
+          <a href="../demo" class="mt-3 btn btn-primary w-100">
+            Customer Login
+          </a>
         </div>
       </div>
     </div>
