@@ -6,50 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="d3142add-0dd5-4cfa-94f2-1f508d8636ed" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/AnalyticsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/AnalyticsService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Booking.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/Booking.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/BookingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/BookingService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Customer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/Customer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/CustomerService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/CustomerService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Employee.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/Employee.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/EmployeeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/EmployeeService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Hotel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/Hotel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/HotelCapacity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/HotelCapacity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/HotelChain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/HotelChain.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/HotelChainService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/HotelChainService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/HotelService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/HotelService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Renting.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/Renting.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RentingBooking.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/RentingBooking.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RentingBookingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/RentingBookingService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RentingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/RentingService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/Room.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/Room.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RoomSearchResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/RoomSearchResult.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RoomService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/services/RoomService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/RoomsByArea.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/objects/RoomsByArea.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/booking-confirmation.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/booking-confirmation.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/customer-dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/customer-dashboard.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db-project-demo.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/demo/ConnectionDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/demo/ConnectionDB.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-create-customers.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-create-customers.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-create-employees.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-create-employees.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-create-hotels.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-create-hotels.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-create-rooms.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-create-rooms.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-dashboard.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-delete-customers.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-customers.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-delete-employees.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-employees.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-delete-hotels.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-hotels.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-delete-rooms.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-delete-rooms.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-edit-customers.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-edit-customers.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-edit-employees.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-edit-employees.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-edit-hotels.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-edit-hotels.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-edit-rooms.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-edit-rooms.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-login.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-customers.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-customers.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-employees.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-hotels.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-hotels.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-manage-rooms.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-manage-rooms.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-renting-direct.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-renting-direct.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/employee-renting.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/employee-renting.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/statistics.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/statistics.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/demo/ConnectionDB.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
