@@ -52,50 +52,75 @@
 <html>
 <head>
   <title>Create Renting</title>
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
 </head>
 <body>
 
-<h1>Create Renting</h1>
 
-<% if (!message.equals("")) { %>
-<p><%= message %></p>
-<% } %>
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4 text-start">
 
-<form method="post" action="employee-renting-direct.jsp?employee_id=<%= employeeId %>">
+      <h1 class="text-center">Create Renting</h1>
 
-  <label for="customer_id">Customer:</label>
-  <select name="customer_id" id="customer_id">
-    <% for (Customer customer : customers) { %>
-    <option value="<%= customer.getCustomerId() %>"><%= customer.getFullName() %></option>
-    <% } %>
-  </select>
-  <br><br>
+      <% if (!message.equals("")) { %>
+      <div class="alert alert-success alert-dismissible my-3" role="alert">
+        <%= message %>
+      </div>
 
-  <label for="room_num">Room:</label>
-  <select name="room_num" id="room_num">
-    <% for (Room room : rooms) { %>
-    <option value="<%= room.getRoomNum() %>">Room <%= room.getRoomNum() %> - <%= room.getViewType() %> - $<%= room.getPrice() %></option>
-    <% } %>
-  </select>
-  <br><br>
+      <% } %>
 
-  <label for="start_date">Check In:</label>
-  <input type="date" name="start_date" id="start_date" />
-  <br><br>
+      <form method="post" action="employee-renting-direct.jsp?employee_id=<%= employeeId %>">
 
-  <label for="end_date">Check Out:</label>
-  <input type="date" name="end_date" id="end_date" />
-  <br><br>
+        <div class="mb-3">
+          <label for="customer_id" class="form-label">Customer:</label>
+          <select name="customer_id" id="customer_id" class="form-select">
+            <% for (Customer customer : customers) { %>
+            <option value="<%= customer.getCustomerId() %>"><%= customer.getFullName() %></option>
+            <% } %>
+          </select>
+        </div>
 
-  <label for="payment_method">Payment Method:</label>
-  <select name="payment_method" id="payment_method">
-    <option value="Credit">Credit</option>
-    <option value="Debit">Debit</option>
-  </select>
-  <br><br>
+        <div class="mb-3">
+          <label for="room_num" class="form-label">Room:</label>
+          <select name="room_num" id="room_num" class="form-select">
+            <% for (Room room : rooms) { %>
+            <option value="<%= room.getRoomNum() %>">Room <%= room.getRoomNum() %> - <%= room.getViewType() %> - $<%= room.getPrice() %></option>
+            <% } %>
+          </select>
+        </div>
 
-  <button type="submit">Rent</button>
-</form>
+        <div class="mb-3">
+          <label for="start_date" class="form-label">Check In:</label>
+          <input type="date" name="start_date" id="start_date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label for="end_date" class="form-label">Check Out:</label>
+          <input type="date" name="end_date" id="end_date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label for="payment_method" class="form-label">Payment Method:</label>
+          <select name="payment_method" id="payment_method" class="form-select">
+            <option value="Credit">Credit</option>
+            <option value="Debit">Debit</option>
+          </select>
+        </div>
+
+        <button class="btn btn-dark w-100" type="submit">Rent</button>
+        <a class="btn btn-secondary w-100 mt-2" href="employee-dashboard.jsp?employee_id=<%= employeeId %>">Back</a>
+      </form>
+
+    </div>
+  </div>
+</div>
+
 
 </body>
 </html>
+
+
+
+
+<script src="assets/bootstrap/js/bootstrap.min.js"></script>

@@ -45,6 +45,10 @@
                     <button class="btn btn-primary w-100" onclick="goToDashboard()">
                         Continue
                     </button>
+
+                    <a href="employee-login.jsp" class="mt-3 btn btn-primary w-100">
+                        Employee Login
+                    </a>
                 </div>
             </div>
         </div>

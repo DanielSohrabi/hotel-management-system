@@ -40,24 +40,39 @@
 <html>
 <head>
     <title>Create Renting</title>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
 </head>
 <body>
 
-<h1>Create Renting</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4 text-start">
 
-<% if (!message.equals("")) { %>
-<p><%= message %></p>
-<% } %>
+            <h1 class="text-center">Create Renting</h1>
 
-<form method="post" action="employee-renting.jsp?booking_id=<%= bookingId %>&employee_id=<%= employeeId %>">
-    <label for="payment_method">Payment Method:</label>
-    <select name="payment_method" id="payment_method">
-        <option value="Credit">Credit</option>
-        <option value="Debit">Debit</option>
-    </select>
-    <br><br>
-    <button type="submit">Rent</button>
-</form>
+            <% if (!message.equals("")) { %>
+            <div class="alert alert-success alert-dismissible my-3" role="alert"><%= message %></div>
+            <% } %>
+
+            <form method="post" action="employee-renting.jsp?booking_id=<%= bookingId %>&employee_id=<%= employeeId %>">
+
+                <div class="mb-3">
+                    <label for="payment_method" class="form-label">Payment Method:</label>
+                    <select name="payment_method" id="payment_method" class="form-select">
+                        <option value="Credit">Credit</option>
+                        <option value="Debit">Debit</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-dark w-100" type="submit">Rent</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
 
 </body>
 </html>
+
+<script src="assets/bootstrap/js/bootstrap.min.js"></script>
