@@ -27,6 +27,5 @@
         throw new RuntimeException(e);
     }
 
-    // Redirect back with logged-in employee ID
     response.sendRedirect("employee-manage-employees.jsp?employee_id=" + employeeId);
 %>

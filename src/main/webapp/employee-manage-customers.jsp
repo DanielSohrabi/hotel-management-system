@@ -263,8 +263,7 @@
 
 <script src="assets/bootstrap/js/bootstrap.min.js"></script>
 <script>
-    function setEditFormData(id, firstName, middleName, lastName, idType, idNum,
-                             streetNumber, streetName, aptNumber, city, province, postalCode) {
+    function setEditFormData(id, firstName, middleName, lastName, idType, idNum, streetNumber, streetName, aptNumber, city, province, postalCode) {
         document.getElementById("customer_id_form").value = id;
         document.getElementById("first_name_form").value = firstName;
         document.getElementById("middle_name_form").value = middleName;

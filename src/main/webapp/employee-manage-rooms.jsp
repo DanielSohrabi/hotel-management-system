@@ -24,6 +24,8 @@
 
     List<Room> rooms = null;
     RoomService roomservice = new RoomService();
+
+
     try {
         rooms = roomservice.getRoomsByHotel(hotelNum, chainId);
     } catch (Exception e) {

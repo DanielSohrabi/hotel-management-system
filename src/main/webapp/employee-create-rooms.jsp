@@ -3,11 +3,11 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%
-    int roomNum = Integer.parseInt(request.getParameter("room_num1"));
-    int hotelNum = Integer.parseInt(request.getParameter("hotel_num"));
-    int chainId = Integer.parseInt(request.getParameter("chain_id"));
+    int roomNum = Integer.valueOf(request.getParameter("room_num1"));
+    int hotelNum = Integer.valueOf(request.getParameter("hotel_num"));
+    int chainId = Integer.valueOf(request.getParameter("chain_id"));
     float price = Float.parseFloat(request.getParameter("price"));
-    int capacity = Integer.parseInt(request.getParameter("capacity"));
+    int capacity = Integer.valueOf(request.getParameter("capacity"));
     String viewType = request.getParameter("view_type");
     boolean isExtendable = Boolean.parseBoolean(request.getParameter("is_extendable"));
     String employeeId = request.getParameter("employee_id_");

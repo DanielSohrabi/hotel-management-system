@@ -26,6 +26,9 @@
 
     List<Hotel> hotels = null;
     HotelService hotelservice = new HotelService();
+
+
+
     try {
         hotels = hotelservice.getHotelsByChain(chainId);
         System.out.println(hotels);
@@ -285,8 +288,7 @@
 
 <script src="assets/bootstrap/js/bootstrap.min.js"></script>
 <script>
-    function setEditFormData(hotelNum, chainId, name, rating, managerSin,
-                             contactEmail, streetNumber, streetName, aptNumber, city, province, postalCode) {
+    function setEditFormData(hotelNum, chainId, name, rating, managerSin, contactEmail, streetNumber, streetName, aptNumber, city, province, postalCode) {
         document.getElementById("hotel_num_form").value = hotelNum;
         document.getElementById("chain_id_form").value = chainId;
         document.getElementById("name_form").value = name;

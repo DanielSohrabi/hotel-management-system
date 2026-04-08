@@ -19,15 +19,12 @@
 
     try {
         HotelService hotelService = new HotelService();
-
         hotelService.getHotelById(hotelNum, chainId);
-
         hotelService.updateHotel(hotelNum, chainId, rating, streetNumber, streetName, aptNumber, city, province, postalCode, contactEmail, managerSin, name);
 
     } catch (Exception e) {
         throw new RuntimeException(e);
     }
 
-    // Redirect back with logged-in employee
     response.sendRedirect("employee-manage-hotels.jsp?employee_id=" + employeeId);
 %>

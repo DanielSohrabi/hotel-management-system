@@ -260,8 +260,7 @@
 
 <script src="assets/bootstrap/js/bootstrap.min.js"></script>
 <script>
-    function setEditFormData(sin, firstName, middleName, lastName, chainId, hotelNum,
-                             streetNumber, streetName, aptNumber, city, province, postalCode) {
+    function setEditFormData(sin, firstName, middleName, lastName, chainId, hotelNum, streetNumber, streetName, aptNumber, city, province, postalCode) {
         document.getElementById("sin_form").value = sin;
         document.getElementById("first_name_form").value = firstName;
         document.getElementById("middle_name_form").value = middleName;

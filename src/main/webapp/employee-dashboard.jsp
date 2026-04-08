@@ -77,7 +77,7 @@
       <% if (!isRented) { %>
       <button type="button" class="btn btn-dark" onclick="goToDashboard(<%= booking.getBookingId() %>, '<%= employeeId %>')">Rent</button>
       <% } else { %>
-      <p>Already Rented</p>
+      <p>Booking is rented</p>
       <% } %>
     </div>
   </div>

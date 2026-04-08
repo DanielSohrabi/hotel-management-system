@@ -7,11 +7,11 @@
     String employeeIdToDel = request.getParameter("employee_id_");
     String employeeId = request.getParameter("employee_id");
 
-
     if (!Objects.equals(employeeId, employeeIdToDel)) {
         try {
             EmployeeService employeeService = new EmployeeService();
             employeeService.deleteEmployeeById(employeeIdToDel);
+
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

@@ -22,7 +22,7 @@
     try {
         CustomerService customerService = new CustomerService();
 
-        // set id 0 ?
+        // should we be setting id 0 ?????
         Customer customer = new Customer(0, idType, idNum, firstName, middleName, lastName, streetNumber, streetName, aptNumber, city, province, postalCode, dateOfRegistration);
 
         customerService.createCustomer(customer);
