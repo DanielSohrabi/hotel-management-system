@@ -1,1 +1,5 @@
 .idea/
+*.iml
+.smarttomcat/
+target/
+.DS_Store
